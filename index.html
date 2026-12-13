@@ -1288,16 +1288,34 @@
 
   function renderPaymentsList() {
     var mf = document.getElementById('payFilterMonth').value;
-    var list = (STATE.adminData.payments || []).filter(function(p) { return !mf || p.month === mf; });
+    var list = (STATE.adminData.payments || []).map(function(p, i) { return { p: p, i: i }; })
+      .filter(function(x) { return !mf || x.p.month === mf; });
     document.getElementById('paymentsHistoryList').innerHTML = list.length
-      ? list.slice().reverse().map(function(p) {
+      ? list.slice().reverse().map(function(x) {
+          var p = x.p;
           var dBadge = p.dept === 'تأسيس' ? 'bg-tassees' : 'bg-ok';
           return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee;font-size:13px;">' +
             '<div><strong>' + esc(p.student) + '</strong> <span class="badge bg-ok">' + esc(p.month) + '</span> <span class="badge ' + dBadge + '">' + esc(p.dept) + '</span>' +
             '<div style="color:#6b7280;font-size:11.5px;">المعلم: ' + esc(p.teacher) + '</div></div>' +
-            '<strong style="color:var(--primary);">' + (p.amount === 0 ? 'منحة (0)' : esc(p.amount) + ' ج.م') + '</strong></div>';
+            '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">' +
+            '<strong style="color:var(--primary);">' + (p.amount === 0 ? 'منحة (0)' : esc(p.amount) + ' ج.م') + '</strong>' +
+            '<button class="btn btn-sm btn-danger" type="button" onclick="deletePaymentByIdx(' + x.i + ')">🗑️ حذف</button></div></div>';
         }).join('')
       : '<div style="color:#6b7280;font-size:13px;padding:10px 0;">لا توجد مدفوعات مسجلة لهذا الاختيار.</div>';
+  }
+
+  function deletePaymentByIdx(i) {
+    var p = (STATE.adminData.payments || [])[i];
+    if (!p) return;
+    var amountTxt = p.amount === 0 ? 'منحة (0)' : p.amount + ' ج.م';
+    if (!confirm('حذف دفعة الطالب "' + p.student + '" (' + p.month + ' — ' + amountTxt + ') نهائياً؟\nسيتم تحديث حالة باقته تلقائياً.')) return;
+    callApi('deletePayment', {
+      dept: p.dept, row: p.row, col: p.col, student: p.student, amount: p.amount, month: p.month
+    }, function(res) {
+      STATE.adminData = res;
+      renderAdminView();
+      toast('🗑️ تم حذف الدفعة وتحديث الباقة');
+    });
   }
 
   function renderAdminTeachers() {
