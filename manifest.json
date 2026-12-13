@@ -2,7 +2,9 @@
   "name": "أكاديمية حفاظ الوحي",
   "short_name": "حفاظ الوحي",
   "description": "نظام إدارة حلقات القرآن الكريم والتأسيس — أكاديمية حفاظ الوحي",
+  "id": "./index.html",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#4a2910",
   "theme_color": "#6b3e1b",
@@ -12,12 +14,14 @@
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
