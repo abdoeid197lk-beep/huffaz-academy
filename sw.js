@@ -1,4 +1,4 @@
-const CACHE_NAME = 'huffaz-academy-v2';
+const CACHE_NAME = 'huffaz-academy-v3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
