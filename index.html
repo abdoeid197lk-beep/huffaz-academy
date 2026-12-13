@@ -2,7 +2,7 @@
 <html dir="rtl" lang="ar">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#6b3e1b">
 <link rel="manifest" href="manifest.json">
 <title>أكاديمية حفاظ الوحي</title>
@@ -161,6 +161,7 @@
     position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
     background: #2c1e12; color: #fff; padding: 10px 18px; border-radius: 25px;
     font-size: 13px; z-index: 300; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    max-width: 92vw; text-align: center;
   }
   @media print {
     body * { visibility: hidden !important; }
@@ -185,7 +186,7 @@
     <img class="login-logo" src="./icon-192.png" alt="أكاديمية حفاظ الوحي">
     <h2>أكاديمية حفاظ الوحي</h2>
     <p>لتعليم القرآن الكريم وعلومه — التأسيس</p>
-    <input id="pinInput" class="pin-input" type="password" inputmode="numeric" placeholder="••••••">
+    <input id="pinInput" class="pin-input" type="password" inputmode="numeric" autocomplete="off" placeholder="••••••">
     <button id="loginBtn" class="btn btn-primary" type="button">دخول للنظام</button>
     <div id="loginErr" style="color:#dc2626;font-size:13px;margin-top:10px;"></div>
   </div>
@@ -231,7 +232,7 @@
           </select>
           <select id="logMonthSel" onchange="renderTeacherMonthSummary()"></select>
         </div>
-        <input id="logNotes" type="text" placeholder="ملاحظات الحصة (اختياري)">
+        <input id="logNotes" type="text" maxlength="300" placeholder="ملاحظات الحصة (اختياري)">
         <button class="btn btn-primary" type="button" onclick="submitSession()">حفظ وتسجيل الحصة</button>
       </div>
       <div id="teacherMonthSummary" class="summary-strip"></div>
@@ -286,7 +287,7 @@
         </div>
         <div class="grid-2">
           <div><label>المعلم والقسم المالي</label><input id="payTeacherInp" type="text" readonly></div>
-          <div><label>المبلغ المدفوع (0 للمنحة)</label><input id="payAmountInp" type="number"></div>
+          <div><label>المبلغ المدفوع (0 للمنحة)</label><input id="payAmountInp" type="number" min="0"></div>
         </div>
         <button class="btn btn-accent" type="button" onclick="submitPayment()">حفظ الدفعة وتحديث الباقة</button>
       </div>
@@ -308,7 +309,7 @@
           <select id="newTeacherCode"></select>
           <input id="newTeacherPhone" type="tel" inputmode="numeric" placeholder="1012345678">
         </div>
-        <input id="newTeacherPin" type="text" inputmode="numeric" placeholder="كود الدخول (أو اتركه تلقائي)">
+        <input id="newTeacherPin" type="text" inputmode="numeric" placeholder="كود الدخول (6 أرقام على الأقل، أو اتركه تلقائي)">
         <button class="btn btn-accent" type="button" onclick="addTeacher()">إضافة معلم وتجهيز ملفه</button>
       </div>
       <div id="adminTeachersList"></div>
@@ -329,7 +330,7 @@
           <span class="card-title" id="accSectionTitle" style="margin:0;">📊 الأرباح والخسائر</span>
           <div style="display:flex;gap:6px;">
             <button class="btn btn-sm btn-outline" type="button" onclick="printCurrentPayroll()">🖨️ طباعة</button>
-            <button class="btn btn-sm btn-outline" type="button" onclick="loadAccounts()">🔄 تحديث</button>
+            <button class="btn btn-sm btn-outline" type="button" onclick="loadAccounts(true)">🔄 تحديث</button>
           </div>
         </div>
         <select id="accMonthSel" onchange="renderAccountsView()"></select>
@@ -338,10 +339,10 @@
       <div id="expensesEditorCard" class="card">
         <div class="card-title">🧾 مصروفات الإدارة للشهر المختار</div>
         <div class="grid-2">
-          <div><label>إعلانات</label><input id="expAds" type="number"></div>
-          <div><label>شهادات تقدير</label><input id="expCerts" type="number"></div>
-          <div><label>م / إسراء</label><input id="expEsraa" type="number"></div>
-          <div><label>مصروفات أخرى</label><input id="expOther" type="number"></div>
+          <div><label>إعلانات</label><input id="expAds" type="number" min="0"></div>
+          <div><label>شهادات تقدير</label><input id="expCerts" type="number" min="0"></div>
+          <div><label>م / إسراء</label><input id="expEsraa" type="number" min="0"></div>
+          <div><label>مصروفات أخرى</label><input id="expOther" type="number" min="0"></div>
         </div>
         <button class="btn btn-primary" type="button" onclick="saveExpenses()">حفظ المصروفات وتحديث الصافي</button>
       </div>
@@ -397,8 +398,8 @@
       </div>
     </div>
     <div class="grid-2">
-      <div><label>قيمة الاشتراك (ج.م)</label><input id="mStPrice" type="number"></div>
-      <div><label>المنجز السابق (2026)</label><input id="mStCarry" type="number" value="0"></div>
+      <div><label>قيمة الاشتراك (ج.م)</label><input id="mStPrice" type="number" min="0"></div>
+      <div><label>المنجز السابق (2026)</label><input id="mStCarry" type="number" min="0" value="0"></div>
     </div>
     <label>المواعيد</label><input id="mStTimes" type="text" placeholder="سبت وثلاثاء 5م">
     <div class="grid-2">
@@ -427,7 +428,7 @@
     <h3 id="supModalTitle" style="margin-top:0;">🛡️ إضافة مشرف جديد</h3>
     <input type="hidden" id="editSupRow">
     <label>اسم المشرف</label><input id="mSupName" type="text">
-    <label>كود الدخول (PIN)</label><input id="mSupPin" type="text" inputmode="numeric" placeholder="4 إلى 6 أرقام">
+    <label>كود الدخول (PIN)</label><input id="mSupPin" type="text" inputmode="numeric" placeholder="6 أرقام على الأقل">
     <label>رقم الواتساب</label>
     <div class="phone-row">
       <select id="mSupCountryCode"></select>
@@ -530,11 +531,14 @@
   var API_URL = 'https://script.google.com/macros/s/AKfycbzIT9MVwHxv55KYXTU9S-BkURiwFNKDTNb9pmtKipSYsoWjOpJOMDnR-YWVys4tdBfaBA/exec';
   var ONESIGNAL_APP_ID = 'f75d83f8-0893-4061-8dd8-b68910fbba03';
 
-  var STATE = {
-    pin: '', session: null, teacherData: null, adminData: null,
-    accountsData: null, currentAccDept: 'quran', currentWaPhone: '',
-    deletingTeacher: '', activeTeacherLogsData: null, seenAlertKeys: []
-  };
+  function freshState() {
+    return {
+      token: '', session: null, teacherData: null, adminData: null,
+      accountsData: null, currentAccDept: 'quran', currentWaPhone: '',
+      deletingTeacher: '', activeTeacherLogsData: null, seenAlertKeys: []
+    };
+  }
+  var STATE = freshState();
 
   var MONTHS = ['يناير','فبراير','مارس','إبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 
@@ -584,9 +588,45 @@
     ['886','🇹🇼 تايوان (+886)'],['679','🇫🇯 فيجي (+679)'],['675','🇵🇬 بابوا غينيا الجديدة (+675)']
   ];
 
+  // ---------- أدوات أمان وتنسيق ----------
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function waDigits(p) { return String(p || '').replace(/\D/g, ''); }
+
   function cleanNumVal(v) {
     var n = parseFloat(String(v || '0').replace(/[^\d.]/g, ''));
     return isNaN(n) ? 0 : n;
+  }
+  function firstNumOf(s) {
+    var m = String(s || '').match(/\d+/);
+    return m ? Number(m[0]) : 0;
+  }
+  function setSelectByNumber(id, val, fallback) {
+    var sel = document.getElementById(id);
+    var want = firstNumOf(val) || firstNumOf(fallback);
+    for (var i = 0; i < sel.options.length; i++) {
+      if (firstNumOf(sel.options[i].value) === want) { sel.selectedIndex = i; return; }
+    }
+    if (want) {
+      var opt = document.createElement('option');
+      opt.value = opt.textContent = String(val);
+      sel.appendChild(opt);
+      sel.value = String(val);
+    }
+  }
+
+  function getDeviceId() {
+    try {
+      var d = localStorage.getItem('academy_dev');
+      if (!d) {
+        d = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now() + '-' + Math.random().toString(16).slice(2));
+        localStorage.setItem('academy_dev', d);
+      }
+      return d;
+    } catch (e) { return 'nodev'; }
   }
 
   function populateCountrySelects() {
@@ -628,58 +668,65 @@
     var statusText = String(studentObj.status || '');
     var isEnded = leftNum <= 0 || statusText.indexOf('انته') !== -1 || statusText.indexOf('منته') !== -1;
     var isLast = !isEnded && leftNum === 1;
-
-    if (isEnded) {
-      return {
-        state: 'ended',
-        label: '⛔ انتهى الاشتراك',
-        badgeClass: 'bg-err'
-      };
-    }
-    if (isLast) {
-      return {
-        state: 'last',
-        label: '⚠️ متبقي حصة واحدة',
-        badgeClass: 'bg-warn'
-      };
-    }
-    return {
-      state: 'active',
-      label: '✅ الاشتراك ساري',
-      badgeClass: 'bg-ok'
-    };
+    if (isEnded) return { state: 'ended', label: '⛔ انتهى الاشتراك', badgeClass: 'bg-err' };
+    if (isLast) return { state: 'last', label: '⚠️ متبقي حصة واحدة', badgeClass: 'bg-warn' };
+    return { state: 'active', label: '✅ الاشتراك ساري', badgeClass: 'bg-ok' };
   }
 
-  function callApi(action, pin, payload, onSuccess, onError) {
+  // ---------- الاتصال بالسيرفر ----------
+  function callApi(action, payload, onSuccess, onError) {
     showLoader(true);
     fetch(API_URL, {
       method: 'POST',
-      body: JSON.stringify({ action: action, pin: pin, payload: payload || {} })
+      body: JSON.stringify({ action: action, token: STATE.token, deviceId: getDeviceId(), payload: payload || {} })
     })
     .then(function(r) { return r.json(); })
     .then(function(res) {
       showLoader(false);
-      if (res.ok) onSuccess(res.data);
-      else {
-        if (onError) onError(res.error);
-        else alert(res.error);
+      if (res.ok) { onSuccess(res.data); return; }
+      if (res.code === 'AUTH' && action !== 'login') {
+        handleAuthExpired(action === 'resume' ? '' : res.error);
+        return;
       }
+      if (onError) onError(res.error); else alert(res.error);
     })
     .catch(function() {
       showLoader(false);
       var msg = 'تعذر الاتصال بالسيرفر، تأكد من الإنترنت أو رابط API';
-      if (onError) onError(msg);
-      else alert(msg);
+      if (onError) onError(msg); else alert(msg);
     });
   }
 
+  function handleAuthExpired(msg) {
+    try { localStorage.removeItem('academy_token'); } catch (e) {}
+    resetToLogin();
+    if (msg) document.getElementById('loginErr').textContent = msg;
+  }
+
+  // ---------- OneSignal (تهيئة مرة واحدة) ----------
   function registerOneSignalTag(dept) {
-    if (!ONESIGNAL_APP_ID || ONESIGNAL_APP_ID.indexOf('PUT_') === 0) return;
+    if (!ONESIGNAL_APP_ID) return;
     window.OneSignalDeferred = window.OneSignalDeferred || [];
     window.OneSignalDeferred.push(async function(OneSignal) {
-      await OneSignal.init({ appId: ONESIGNAL_APP_ID });
-      await OneSignal.Notifications.requestPermission();
-      await OneSignal.User.addTag('dept', dept);
+      try {
+        if (!window.__osInit) {
+          window.__osInit = OneSignal.init({
+            appId: ONESIGNAL_APP_ID,
+            serviceWorkerPath: new URL('sw.js', location.href).pathname,
+            serviceWorkerParam: { scope: new URL('./', location.href).pathname }
+          });
+        }
+        await window.__osInit;
+        await OneSignal.Notifications.requestPermission();
+        await OneSignal.User.addTag('dept', dept);
+      } catch (e) {}
+    });
+  }
+  function clearOneSignalTag() {
+    if (!window.__osInit) return;
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.OneSignalDeferred.push(async function(OneSignal) {
+      try { await OneSignal.User.removeTag('dept'); } catch (e) {}
     });
   }
 
@@ -688,14 +735,11 @@
     var key = alertObj.student + '|' + alertObj.teacher + '|' + alertObj.left;
     if (STATE.seenAlertKeys.indexOf(key) !== -1) return;
     STATE.seenAlertKeys.push(key);
-
     var title = cleanNumVal(alertObj.left) <= 0
       ? '⛔ انتهت باقة الطالب: ' + alertObj.student
       : '⚠️ باقي حصة واحدة للطالب: ' + alertObj.student;
     var body = 'المعلم: ' + alertObj.teacher + ' | القسم: ' + alertObj.dept + ' | الحالة: ' + alertObj.status;
-    try {
-      new Notification(title, { body: body, icon: './icon-192.png' });
-    } catch (e) {}
+    try { new Notification(title, { body: body, icon: './icon-192.png' }); } catch (e) {}
   }
 
   function showLoader(v) { document.getElementById('loader').style.display = v ? 'flex' : 'none'; }
@@ -706,78 +750,105 @@
   }
   function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
+  // ---------- تسجيل الدخول والخروج ----------
   function doLogin() {
     var pin = document.getElementById('pinInput').value.trim();
     if (!pin) return;
     document.getElementById('loginErr').textContent = '';
-
-    callApi('login', pin, {}, function(res) {
-      try { localStorage.setItem('academy_pin', pin); } catch(e) {}
-      STATE.pin = pin;
-      STATE.session = res.session;
-      document.getElementById('loginScreen').classList.add('hidden');
-      document.getElementById('appShell').classList.remove('hidden');
-
-      var displayName = res.session.role === 'owner'
-        ? (res.session.name || 'معاذ الريدي')
-        : res.session.name;
-      document.getElementById('hdrTitle').textContent = displayName;
-
-      ['teacherView','teacherNav','adminView','adminNav','bellBtn','refreshBtn','navSupBtn','navAccBtn'].forEach(function(id) {
-        document.getElementById(id).classList.add('hidden');
-      });
-
-      if (res.session.role === 'teacher') {
-        STATE.teacherData = res.teacherData;
-        document.getElementById('hdrSub').textContent = res.teacherData.specialty + ' • سماح حصة واحدة';
-        document.getElementById('teacherView').classList.remove('hidden');
-        document.getElementById('teacherNav').classList.remove('hidden');
-        renderTeacherView();
-      } else {
-        STATE.adminData = res.adminData;
-        var subTxt = res.session.role === 'owner' ? 'المُلّاك • صلاحية كاملة' :
-          (res.session.dept === 'tassees' ? 'مشرف • قسم التأسيس' :
-          (res.session.dept === 'quran' ? 'مشرف • قسم القرآن الكريم' : 'مشرف عام'));
-        document.getElementById('hdrSub').textContent = subTxt;
-        document.getElementById('adminView').classList.remove('hidden');
-        document.getElementById('adminNav').classList.remove('hidden');
-        document.getElementById('bellBtn').classList.remove('hidden');
-        document.getElementById('refreshBtn').classList.remove('hidden');
-
-        if (res.session.role === 'owner') {
-          document.getElementById('navSupBtn').classList.remove('hidden');
-          document.getElementById('navAccBtn').classList.remove('hidden');
-        } else if (res.session.perms.accounts) {
-          document.getElementById('navAccBtn').classList.remove('hidden');
-        }
-
-        registerOneSignalTag(res.session.dept);
-        renderAdminView();
-      }
+    callApi('login', { pin: pin }, function(res) {
+      STATE.token = res.token;
+      try { localStorage.setItem('academy_token', res.token); } catch (e) {}
+      document.getElementById('pinInput').value = '';
+      applyLogin(res);
     }, function(errMsg) {
-      try { localStorage.removeItem('academy_pin'); } catch(e) {}
       document.getElementById('loginErr').textContent = errMsg;
     });
   }
 
+  function tryResume() {
+    var tok = '';
+    try { tok = localStorage.getItem('academy_token') || ''; } catch (e) {}
+    if (!tok) return;
+    STATE.token = tok;
+    callApi('resume', {}, function(res) {
+      applyLogin(res);
+    }, function(errMsg) {
+      STATE.token = '';
+      document.getElementById('loginErr').textContent = errMsg;
+    });
+  }
+
+  function applyLogin(res) {
+    STATE.session = res.session;
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('appShell').classList.remove('hidden');
+
+    var displayName = res.session.role === 'owner' ? 'معاذ الريدي' : res.session.name;
+    document.getElementById('hdrTitle').textContent = displayName;
+
+    ['teacherView','teacherNav','adminView','adminNav','bellBtn','refreshBtn','navSupBtn','navAccBtn'].forEach(function(id) {
+      document.getElementById(id).classList.add('hidden');
+    });
+
+    if (res.session.role === 'teacher') {
+      STATE.teacherData = res.teacherData;
+      document.getElementById('hdrSub').textContent = res.teacherData.specialty + ' • سماح حصة واحدة';
+      document.getElementById('teacherView').classList.remove('hidden');
+      document.getElementById('teacherNav').classList.remove('hidden');
+      renderTeacherView();
+    } else {
+      STATE.adminData = res.adminData;
+      var subTxt = res.session.role === 'owner' ? 'المُلّاك • صلاحية كاملة' :
+        (res.session.dept === 'tassees' ? 'مشرف • قسم التأسيس' :
+        (res.session.dept === 'quran' ? 'مشرف • قسم القرآن الكريم' : 'مشرف عام'));
+      document.getElementById('hdrSub').textContent = subTxt;
+      document.getElementById('adminView').classList.remove('hidden');
+      document.getElementById('adminNav').classList.remove('hidden');
+      document.getElementById('bellBtn').classList.remove('hidden');
+      document.getElementById('refreshBtn').classList.remove('hidden');
+
+      if (res.session.role === 'owner') {
+        document.getElementById('navSupBtn').classList.remove('hidden');
+        document.getElementById('navAccBtn').classList.remove('hidden');
+      } else if (res.session.perms.accounts) {
+        document.getElementById('navAccBtn').classList.remove('hidden');
+      }
+
+      registerOneSignalTag(res.session.dept);
+      renderAdminView();
+    }
+  }
+
+  function resetToLogin() {
+    STATE = freshState();
+    document.getElementById('pinInput').value = '';
+    document.getElementById('loginErr').textContent = '';
+    document.getElementById('appShell').classList.add('hidden');
+    document.getElementById('loginScreen').classList.remove('hidden');
+    ['teacherView','teacherNav','adminView','adminNav'].forEach(function(id) {
+      document.getElementById(id).classList.add('hidden');
+    });
+    document.querySelectorAll('.modal-bg.open').forEach(function(m) { m.classList.remove('open'); });
+  }
+
+  function logout() {
+    var tok = STATE.token;
+    try { localStorage.removeItem('academy_token'); } catch (e) {}
+    if (tok) {
+      try {
+        fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'logout', token: tok }) }).catch(function() {});
+      } catch (e) {}
+    }
+    clearOneSignalTag();
+    resetToLogin();
+  }
+
   function forceRefreshAdmin() {
-    callApi('refreshAdmin', STATE.pin, {}, function(res) {
+    callApi('refreshAdmin', {}, function(res) {
       STATE.adminData = res;
       renderAdminView();
       toast('✅ تم تحديث ومزامنة البيانات من الشيتات');
     });
-  }
-
-  function logout() {
-    try { localStorage.removeItem('academy_pin'); } catch(e) {}
-    STATE = {
-      pin: '', session: null, teacherData: null, adminData: null,
-      accountsData: null, currentAccDept: 'quran', currentWaPhone: '',
-      deletingTeacher: '', activeTeacherLogsData: null, seenAlertKeys: []
-    };
-    document.getElementById('pinInput').value = '';
-    document.getElementById('appShell').classList.add('hidden');
-    document.getElementById('loginScreen').classList.remove('hidden');
   }
 
   document.getElementById('loginBtn').addEventListener('click', doLogin);
@@ -788,24 +859,20 @@
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(function() {});
     }
-    var savedPin = '';
-    try { savedPin = localStorage.getItem('academy_pin') || ''; } catch(e) {}
-    if (savedPin) {
-      document.getElementById('pinInput').value = savedPin;
-      doLogin();
-    }
+    tryResume();
   };
 
+  // ======================= واجهة المعلم =======================
   function renderTeacherMonthSummary() {
     var d = STATE.teacherData;
     if (!d) return;
     var selMonth = document.getElementById('logMonthSel').value || d.currentMonth;
     var monthLogs = (d.recentLogs || []).filter(function(l) { return l.month === selMonth; });
     var tCount = monthLogs.filter(function(l) { return l.track === 'تأسيس'; }).length;
-    var qCount = monthLogs.filter(function(l) { return l.track !== 'تأسيس'; }).length;
+    var qCount = monthLogs.length - tCount;
 
     document.getElementById('teacherMonthSummary').innerHTML =
-      '<div class="mini-stat"><b>' + monthLogs.length + '</b><span>حصص ' + selMonth + '</span></div>' +
+      '<div class="mini-stat"><b>' + monthLogs.length + '</b><span>حصص ' + esc(selMonth) + '</span></div>' +
       '<div class="mini-stat"><b>' + qCount + '</b><span>حصص قرآن</span></div>' +
       '<div class="mini-stat"><b>' + tCount + '</b><span>حصص تأسيس</span></div>';
   }
@@ -814,44 +881,48 @@
     var d = STATE.teacherData;
     document.getElementById('logTrackBox').classList.toggle('hidden', !d.isTasseesDept);
 
+    var prevStudent = document.getElementById('logStudentSel').value;
     document.getElementById('logStudentSel').innerHTML = d.students.map(function(s) {
       var subInfo = getSubInfo(s);
-      return '<option value="' + s.name + '">' + s.name + ' (' + subInfo.label + ' • متبقي: ' + s.left + ')</option>';
+      return '<option value="' + esc(s.name) + '">' + esc(s.name) + ' (' + esc(subInfo.label) + ' • متبقي: ' + esc(s.left) + ')</option>';
     }).join('');
+    if (prevStudent) document.getElementById('logStudentSel').value = prevStudent;
 
+    var prevMonth = document.getElementById('logMonthSel').value || d.currentMonth;
     document.getElementById('logMonthSel').innerHTML = MONTHS.map(function(m) {
-      return '<option value="' + m + '" ' + (m === d.currentMonth ? 'selected' : '') + '>' + m + '</option>';
+      return '<option value="' + m + '" ' + (m === prevMonth ? 'selected' : '') + '>' + m + '</option>';
     }).join('');
 
     document.getElementById('teacherStudentsList').innerHTML = d.students.map(function(s) {
       var subInfo = getSubInfo(s);
-      var payBadge = s.payStatus.indexOf('مدفوع') !== -1 ? 'bg-ok' : 'bg-err';
-      var waBtn = s.phone ? '<a href="https://wa.me/' + s.phone + '" target="_blank" class="btn btn-sm btn-wa" style="text-decoration:none;">💬 محادثة الطالب</a>' : '';
+      var payBadge = String(s.payStatus).indexOf('مدفوع') !== -1 ? 'bg-ok' : 'bg-err';
+      var wa = waDigits(s.phone);
+      var waBtn = wa ? '<a href="https://wa.me/' + wa + '" target="_blank" rel="noopener" class="btn btn-sm btn-wa" style="text-decoration:none;">💬 محادثة الطالب</a>' : '';
       return '<div class="card">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
-        '<strong style="font-size:15px;">' + s.name + '</strong>' +
-        '<span class="badge ' + subInfo.badgeClass + '">' + subInfo.label + '</span></div>' +
+        '<strong style="font-size:15px;">' + esc(s.name) + '</strong>' +
+        '<span class="badge ' + subInfo.badgeClass + '">' + esc(subInfo.label) + '</span></div>' +
         '<div style="font-size:12px;color:#4b5563;margin:6px 0;">' +
-        'باقة <b>' + s.pkg + '</b> (' + s.done + '/' + s.size + ') | متبقي: <b>' + s.left + '</b> | ' + s.duration + ' د | ' + (s.times || 'بدون مواعيد') +
+        'باقة <b>' + esc(s.pkg) + '</b> (' + esc(s.done) + '/' + esc(s.size) + ') | متبقي: <b>' + esc(s.left) + '</b> | ' + esc(s.duration) + ' د | ' + esc(s.times || 'بدون مواعيد') +
         '</div>' +
-        '<div style="margin-bottom:8px;"><span class="badge ' + payBadge + '">' + s.payStatus + '</span></div>' +
+        '<div style="margin-bottom:8px;"><span class="badge ' + payBadge + '">' + esc(s.payStatus) + '</span></div>' +
         '<div>' + waBtn + '</div></div>';
     }).join('');
 
-    document.getElementById('teacherLogsList').innerHTML = d.recentLogs.map(function(l) {
+    document.getElementById('teacherLogsList').innerHTML = d.recentLogs.slice(0, 60).map(function(l) {
       var trBadge = l.track === 'تأسيس' ? 'bg-tassees' : 'bg-ok';
       return '<div style="padding:8px 0;border-bottom:1px solid #eee;font-size:13px;">' +
-        '<strong>' + l.student + '</strong> — <span class="badge bg-ok">' + l.status + '</span> <span class="badge ' + trBadge + '">' + l.track + '</span>' +
-        '<div style="color:#6b7280;font-size:11.5px;margin-top:2px;">' + l.date + ' | ' + l.month + ' | باقة ' + l.pkg + (l.notes ? ' | ' + l.notes : '') + '</div></div>';
+        '<strong>' + esc(l.student) + '</strong> — <span class="badge bg-ok">' + esc(l.status) + '</span> <span class="badge ' + trBadge + '">' + esc(l.track) + '</span>' +
+        '<div style="color:#6b7280;font-size:11.5px;margin-top:2px;">' + esc(l.date) + ' | ' + esc(l.month) + ' | باقة ' + esc(l.pkg) + (l.notes ? ' | ' + esc(l.notes) : '') + '</div></div>';
     }).join('');
 
     document.getElementById('teacherSalaryList').innerHTML = d.salarySummary.map(function(r) {
       var detail = cleanNumVal(r.tasseesHours) > 0
-        ? ('قرآن: ' + r.quranHours + ' س × ' + r.quranRate + ' + تأسيس: ' + r.tasseesHours + ' س × ' + r.tasseesRate)
-        : (r.quranHours + ' ساعة × ' + r.quranRate + ' ج');
+        ? ('قرآن: ' + esc(r.quranHours) + ' س × ' + esc(r.quranRate) + ' + تأسيس: ' + esc(r.tasseesHours) + ' س × ' + esc(r.tasseesRate))
+        : (esc(r.quranHours) + ' ساعة × ' + esc(r.quranRate) + ' ج');
       return '<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #eee;font-size:13px;">' +
-        '<div><strong>' + r.month + '</strong><div style="font-size:11px;color:#6b7280;">' + detail + '</div></div>' +
-        '<strong style="color:var(--primary);">' + r.total + ' ج.م</strong></div>';
+        '<div><strong>' + esc(r.month) + '</strong><div style="font-size:11px;color:#6b7280;">' + detail + '</div></div>' +
+        '<strong style="color:var(--primary);">' + esc(r.total) + ' ج.م</strong></div>';
     }).join('');
 
     renderTeacherMonthSummary();
@@ -859,14 +930,16 @@
 
   function submitSession() {
     var student = document.getElementById('logStudentSel').value;
+    if (!student) { alert('اختر الطالب أولاً'); return; }
     var track = STATE.teacherData.isTasseesDept ? document.getElementById('logTrackSel').value : 'قرآن';
     var status = document.getElementById('logStatusSel').value;
     var month = document.getElementById('logMonthSel').value;
     var notes = document.getElementById('logNotes').value.trim();
 
-    var todayStr = new Date().toLocaleDateString('ar-EG');
+    // التاريخ يأتي من السيرفر بصيغة yyyy-MM-dd فنقارن بنفس الصيغة
+    var today = STATE.teacherData.today;
     var duplicateToday = (STATE.teacherData.recentLogs || []).some(function(l) {
-      return l.student === student && String(l.date).indexOf(todayStr) !== -1;
+      return l.student === student && l.date === today;
     });
 
     var confirmMsg =
@@ -879,13 +952,7 @@
 
     if (!confirm(confirmMsg)) return;
 
-    callApi('logSession', STATE.pin, {
-      student: student,
-      track: track,
-      status: status,
-      month: month,
-      notes: notes
-    }, function(res) {
+    callApi('logSession', { student: student, track: track, status: status, month: month, notes: notes }, function(res) {
       STATE.teacherData = res.teacherData;
       document.getElementById('logNotes').value = '';
       renderTeacherView();
@@ -900,6 +967,7 @@
     btn.classList.add('active');
   }
 
+  // ======================= واجهة الإدارة =======================
   function renderAdminView() {
     var d = STATE.adminData;
     var perms = d.perms;
@@ -912,9 +980,7 @@
 
     var alerts = d.alerts || [];
     alerts.forEach(function(a) {
-      if (cleanNumVal(a.left) <= 0 || cleanNumVal(a.left) === 1) {
-        notifyPackageChangeBrowser(a);
-      }
+      if (cleanNumVal(a.left) <= 1) notifyPackageChangeBrowser(a);
     });
 
     var badge = document.getElementById('bellCount');
@@ -925,10 +991,12 @@
       badge.classList.add('hidden');
     }
 
+    var prevTf = document.getElementById('stTeacherFilter').value;
     var opts = d.teachers.map(function(t) {
-      return '<option value="' + t.name + '">' + t.name + ' (' + t.specialty + ')</option>';
+      return '<option value="' + esc(t.name) + '">' + esc(t.name) + ' (' + esc(t.specialty) + ')</option>';
     }).join('');
     document.getElementById('stTeacherFilter').innerHTML = '<option value="">كل المعلمين</option>' + opts;
+    document.getElementById('stTeacherFilter').value = prevTf;
 
     var specOpts = '';
     if (d.dept === 'all') {
@@ -950,7 +1018,7 @@
     }).join('');
 
     document.getElementById('payStudentSel').innerHTML = d.students.map(function(s) {
-      return '<option value="' + s.name + '">' + s.name + '</option>';
+      return '<option value="' + esc(s.name) + '">' + esc(s.name) + '</option>';
     }).join('');
     onPayStudentPick();
 
@@ -963,20 +1031,23 @@
   function openAlertsModal() {
     var alerts = STATE.adminData.alerts || [];
     document.getElementById('alertsModalList').innerHTML = alerts.length
-      ? alerts.map(function(a) {
-          var safeSt = a.student.replace(/'/g, "\\'");
-          var safeT = a.teacher.replace(/'/g, "\\'");
+      ? alerts.map(function(a, i) {
           var isEnded = cleanNumVal(a.left) <= 0;
           var cls = isEnded ? 'bg-err' : 'bg-warn';
           var headLabel = isEnded ? '⛔ انتهت باقة الطالب' : '⚠️ باقي حصة واحدة';
           return '<div class="card" style="padding:10px;">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
-            '<strong>' + a.student + '</strong><span class="badge ' + cls + '">' + headLabel + ' (' + a.status + ')</span></div>' +
-            '<div style="font-size:12px;color:#6b7280;margin:4px 0 8px;">المعلم: ' + a.teacher + ' | القسم: ' + a.dept + '</div>' +
-            '<button class="btn btn-sm btn-wa" type="button" onclick="closeModal(\'alertsModal\');openAdminReport(\'' + safeT + '\',\'' + safeSt + '\')">📋 إرسال تقرير التجديد</button></div>';
+            '<strong>' + esc(a.student) + '</strong><span class="badge ' + cls + '">' + headLabel + ' (' + esc(a.status) + ')</span></div>' +
+            '<div style="font-size:12px;color:#6b7280;margin:4px 0 8px;">المعلم: ' + esc(a.teacher) + ' | القسم: ' + esc(a.dept) + '</div>' +
+            '<button class="btn btn-sm btn-wa" type="button" onclick="closeModal(\'alertsModal\');openAlertReport(' + i + ')">📋 إرسال تقرير التجديد</button></div>';
         }).join('')
       : '<p style="color:#6b7280;font-size:13px;">لا توجد باقات منتهية أو أوشكت على الانتهاء حالياً 🎉</p>';
     document.getElementById('alertsModal').classList.add('open');
+  }
+
+  function openAlertReport(i) {
+    var a = (STATE.adminData.alerts || [])[i];
+    if (a) openAdminReport(a.teacher, a.student);
   }
 
   function filterStudentModalTeachers(selectedTeacher) {
@@ -986,9 +1057,13 @@
     });
     var sel = document.getElementById('mStTeacher');
     sel.innerHTML = filtered.length
-      ? filtered.map(function(t) { return '<option value="' + t.name + '">' + t.name + ' (' + t.specialty + ')</option>'; }).join('')
+      ? filtered.map(function(t) { return '<option value="' + esc(t.name) + '">' + esc(t.name) + ' (' + esc(t.specialty) + ')</option>'; }).join('')
       : '<option value="">-- لا يوجد معلمون مسجلون لهذا القسم --</option>';
     if (selectedTeacher) sel.value = selectedTeacher;
+  }
+
+  function findStudentByRow(row) {
+    return STATE.adminData.students.find(function(s) { return Number(s.row) === Number(row); });
   }
 
   function renderAdminStudents() {
@@ -1002,7 +1077,7 @@
       var matchSearch = !q || s.name.toLowerCase().indexOf(q) !== -1 || String(s.phone || '').indexOf(q) !== -1;
       var matchTeacher = !tf || s.teacher === tf;
       var subInfo = getSubInfo(s);
-      var isUnpaid = s.payStatus && s.payStatus.indexOf('مدفوع') === -1;
+      var isUnpaid = s.payStatus && String(s.payStatus).indexOf('مدفوع') === -1;
 
       var matchStatus = true;
       if (sf === 'ended') matchStatus = subInfo.state === 'ended';
@@ -1014,49 +1089,57 @@
     });
 
     document.getElementById('adminStudentsList').innerHTML = filtered.map(function(s) {
-      var safeSt = s.name.replace(/'/g, "\\'");
-      var safeT = s.teacher.replace(/'/g, "\\'");
+      var row = Number(s.row);
       var subInfo = getSubInfo(s);
-      var payBadge = s.payStatus && s.payStatus.indexOf('مدفوع') !== -1 ? 'bg-ok' : 'bg-warn';
+      var payBadge = s.payStatus && String(s.payStatus).indexOf('مدفوع') !== -1 ? 'bg-ok' : 'bg-warn';
       var deptBadge = s.isTasseesAccount ? '<span class="badge bg-tassees">حسابات التأسيس</span>' : '<span class="badge bg-ok">حسابات القرآن</span>';
 
       return '<div class="card">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">' +
-        '<strong>' + s.name + '</strong><div>' + deptBadge + ' <span class="badge bg-ok">' + s.teacher + '</span></div></div>' +
+        '<strong>' + esc(s.name) + '</strong><div>' + deptBadge + ' <span class="badge bg-ok">' + esc(s.teacher) + '</span></div></div>' +
         '<div style="font-size:12px;color:#4b5563;margin:6px 0;">' +
-        '📱 ' + (s.phone || '-') + ' | ' + s.sub + ' (' + s.duration + ') | <b>' + s.price + ' ج.م</b><br>' +
-        '📦 باقة <b>' + s.pkg + '</b> | منجز 2026: <b>' + s.carry + '</b> | متبقي: <b>' + s.left + '</b> | 🕒 ' + (s.times || '-') +
+        '📱 ' + esc(s.phone || '-') + ' | ' + esc(s.sub) + ' (' + esc(s.duration) + ') | <b>' + esc(s.price) + ' ج.م</b><br>' +
+        '📦 باقة <b>' + esc(s.pkg) + '</b> | منجز 2026: <b>' + esc(s.carry) + '</b> | متبقي: <b>' + esc(s.left) + '</b> | 🕒 ' + esc(s.times || '-') +
         '</div>' +
         '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">' +
-        '<span class="badge ' + subInfo.badgeClass + '">' + subInfo.label + '</span>' +
-        (s.payStatus ? '<span class="badge ' + payBadge + '">' + s.payStatus + '</span>' : '') +
+        '<span class="badge ' + subInfo.badgeClass + '">' + esc(subInfo.label) + '</span>' +
+        (s.payStatus ? '<span class="badge ' + payBadge + '">' + esc(s.payStatus) + '</span>' : '') +
         '</div>' +
         '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
-        (perms.viewLogs ? '<button class="btn btn-sm btn-wa" type="button" onclick="openAdminReport(\'' + safeT + '\', \'' + safeSt + '\')">📋 تقرير التجديد</button>' : '') +
-        (perms.viewLogs ? '<button class="btn btn-sm btn-outline" type="button" onclick="printStudentSummary(\'' + safeT + '\', \'' + safeSt + '\')">🖨️ طباعة ملف</button>' : '') +
-        (perms.manageStudents ? '<button class="btn btn-sm btn-outline" type="button" onclick="editStudentByRow(' + s.row + ')">✏️ تعديل / نقل</button>' : '') +
-        (perms.deleteStudents ? '<button class="btn btn-sm btn-danger" type="button" onclick="deleteStudent(' + s.row + ', \'' + safeSt + '\')">🗑️ حذف</button>' : '') +
+        (perms.viewLogs ? '<button class="btn btn-sm btn-wa" type="button" onclick="reportByRow(' + row + ')">📋 تقرير التجديد</button>' : '') +
+        (perms.viewLogs ? '<button class="btn btn-sm btn-outline" type="button" onclick="printStudentByRow(' + row + ')">🖨️ طباعة ملف</button>' : '') +
+        (perms.manageStudents ? '<button class="btn btn-sm btn-outline" type="button" onclick="editStudentByRow(' + row + ')">✏️ تعديل / نقل</button>' : '') +
+        (perms.deleteStudents ? '<button class="btn btn-sm btn-danger" type="button" onclick="deleteStudentByRow(' + row + ')">🗑️ حذف</button>' : '') +
         '</div></div>';
     }).join('');
   }
 
-  function printStudentSummary(teacherName, studentName) {
-    var st = STATE.adminData.students.find(function(s) { return s.name === studentName && s.teacher === teacherName; })
-      || STATE.adminData.students.find(function(s) { return s.name === studentName; });
-    if (!st) return;
-    var subInfo = getSubInfo(st);
+  function reportByRow(row) {
+    var s = findStudentByRow(row);
+    if (s) openAdminReport(s.teacher, s.name);
+  }
+  function printStudentByRow(row) {
+    var s = findStudentByRow(row);
+    if (s) printStudentSummary(s);
+  }
+  function deleteStudentByRow(row) {
+    var s = findStudentByRow(row);
+    if (s) deleteStudent(s.row, s.name);
+  }
 
+  function printStudentSummary(st) {
+    var subInfo = getSubInfo(st);
     document.getElementById('printModalTitle').textContent = '🖨️ بطاقة متابعة الطالب — ' + st.name;
     document.getElementById('printContent').innerHTML =
       '<h3 style="margin:0 0 8px;color:#4a2910;">أكاديمية حفاظ الوحي</h3>' +
-      '<div><b>اسم الطالب:</b> ' + st.name + '</div>' +
-      '<div><b>المعلم:</b> ' + st.teacher + ' | <b>القسم:</b> ' + (st.isTasseesAccount ? 'التأسيس' : 'القرآن الكريم') + '</div>' +
-      '<div><b>حالة الاشتراك:</b> ' + subInfo.label + '</div>' +
-      '<div><b>الباقة والمدة:</b> ' + st.sub + ' (' + st.duration + ') — باقة رقم ' + st.pkg + '</div>' +
-      '<div><b>المتبقي من الباقة:</b> ' + st.left + ' حصص (منجز 2026: ' + st.carry + ')</div>' +
-      '<div><b>الاشتراك والحالة المالية:</b> ' + st.price + ' ج.م — ' + (st.payStatus || '-') + '</div>' +
-      '<div><b>المواعيد:</b> ' + (st.times || '-') + '</div>' +
-      '<div><b>رقم التواصل:</b> ' + (st.phone || '-') + '</div>';
+      '<div><b>اسم الطالب:</b> ' + esc(st.name) + '</div>' +
+      '<div><b>المعلم:</b> ' + esc(st.teacher) + ' | <b>القسم:</b> ' + (st.isTasseesAccount ? 'التأسيس' : 'القرآن الكريم') + '</div>' +
+      '<div><b>حالة الاشتراك:</b> ' + esc(subInfo.label) + '</div>' +
+      '<div><b>الباقة والمدة:</b> ' + esc(st.sub) + ' (' + esc(st.duration) + ') — باقة رقم ' + esc(st.pkg) + '</div>' +
+      '<div><b>المتبقي من الباقة:</b> ' + esc(st.left) + ' حصص (منجز 2026: ' + esc(st.carry) + ')</div>' +
+      '<div><b>الاشتراك والحالة المالية:</b> ' + esc(st.price) + ' ج.م — ' + esc(st.payStatus || '-') + '</div>' +
+      '<div><b>المواعيد:</b> ' + esc(st.times || '-') + '</div>' +
+      '<div><b>رقم التواصل:</b> ' + esc(st.phone || '-') + '</div>';
     document.getElementById('printModal').classList.add('open');
   }
 
@@ -1069,16 +1152,16 @@
 
     var rowsHtml = (d.teachersPayroll || []).map(function(tp) {
       var mObj = tp.monthly[idx] || { hours: '-', salary: '-' };
-      return '<tr><td style="padding:6px;border:1px solid #ddd;">' + tp.name + '</td>' +
-        '<td style="padding:6px;border:1px solid #ddd;">' + mObj.hours + '</td>' +
-        '<td style="padding:6px;border:1px solid #ddd;">' + mObj.salary + ' ج.م</td></tr>';
+      return '<tr><td style="padding:6px;border:1px solid #ddd;">' + esc(tp.name) + '</td>' +
+        '<td style="padding:6px;border:1px solid #ddd;">' + esc(mObj.hours) + '</td>' +
+        '<td style="padding:6px;border:1px solid #ddd;">' + esc(mObj.salary) + ' ج.م</td></tr>';
     }).join('');
 
     document.getElementById('printModalTitle').textContent = '🖨️ كشف حسابات ' + deptName + ' — ' + titlePeriod;
     document.getElementById('printContent').innerHTML =
       '<h3 style="margin:0 0 8px;color:#4a2910;">أكاديمية حفاظ الوحي — ' + deptName + ' (' + titlePeriod + ')</h3>' +
-      '<div><b>التحصيلات:</b> ' + d.revenue[idx] + ' | <b>رواتب المعلمين:</b> ' + d.salaries[idx] + '</div>' +
-      '<div><b>مصروفات الإدارة:</b> ' + d.totalAdminExp[idx] + ' | <b>صافي الربح:</b> ' + d.netProfit[idx] + '</div>' +
+      '<div><b>التحصيلات:</b> ' + esc(d.revenue[idx]) + ' | <b>رواتب المعلمين:</b> ' + esc(d.salaries[idx]) + '</div>' +
+      '<div><b>مصروفات الإدارة:</b> ' + esc(d.totalAdminExp[idx]) + ' | <b>صافي الربح:</b> ' + esc(d.netProfit[idx]) + '</div>' +
       '<table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:12px;">' +
       '<thead><tr><th style="padding:6px;border:1px solid #ddd;background:#faf7f4;">المعلم</th>' +
       '<th style="padding:6px;border:1px solid #ddd;background:#faf7f4;">الساعات</th>' +
@@ -1088,9 +1171,9 @@
   }
 
   function openAdminReport(teacherName, studentName) {
-    callApi('studentReport', STATE.pin, { teacherName: teacherName, studentName: studentName }, function(res) {
+    callApi('studentReport', { teacherName: teacherName, studentName: studentName }, function(res) {
       document.getElementById('waReportText').value = res.message;
-      STATE.currentWaPhone = res.phone;
+      STATE.currentWaPhone = waDigits(res.phone);
       document.getElementById('reportModal').classList.add('open');
     });
   }
@@ -1098,18 +1181,25 @@
   function openWaLink() {
     var txt = encodeURIComponent(document.getElementById('waReportText').value);
     var url = STATE.currentWaPhone ? ('https://wa.me/' + STATE.currentWaPhone + '?text=' + txt) : ('https://wa.me/?text=' + txt);
-    window.open(url, '_blank');
+    window.open(url, '_blank', 'noopener');
   }
 
   function copyReport() {
     var box = document.getElementById('waReportText');
-    box.select(); document.execCommand('copy');
-    toast('✅ تم نسخ الرسالة');
+    var text = box.value;
+    function fallback() {
+      box.select();
+      try { document.execCommand('copy'); toast('✅ تم نسخ الرسالة'); } catch (e) { toast('تعذر النسخ، انسخ النص يدوياً'); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() { toast('✅ تم نسخ الرسالة'); }, fallback);
+    } else {
+      fallback();
+    }
   }
 
   function editStudentByRow(row) {
-    var st = STATE.adminData.students.find(function(s) { return s.row === row; });
-    openStudentModal(st);
+    openStudentModal(findStudentByRow(row));
   }
 
   function openStudentModal(st) {
@@ -1123,6 +1213,10 @@
     document.getElementById('mStDept').disabled = (STATE.adminData.dept !== 'all');
     filterStudentModalTeachers(st ? st.teacher : '');
 
+    // تعبئة الباقة والمدة من بيانات الطالب بدل الاحتفاظ بآخر قيمة
+    setSelectByNumber('mStSub', st ? st.sub : '8 حصص', '8 حصص');
+    setSelectByNumber('mStDur', st ? st.duration : '30 دقيقة', '30 دقيقة');
+
     document.getElementById('mStPrice').value = st ? st.price : '';
     document.getElementById('mStCarry').value = st ? st.carry : '0';
     document.getElementById('mStTimes').value = st ? st.times : '';
@@ -1130,6 +1224,10 @@
   }
 
   function saveStudent() {
+    var isNew = !document.getElementById('editStRow').value;
+    var priceVal = document.getElementById('mStPrice').value;
+    if (isNew && (priceVal === '' || Number(priceVal) <= 0) &&
+        !confirm('قيمة الاشتراك فاضية أو صفر، وده بيأثر على حساب الباقات المدفوعة. تحفظ الطالب كده؟')) return;
     var payload = {
       row: document.getElementById('editStRow').value,
       name: document.getElementById('mStName').value,
@@ -1142,7 +1240,7 @@
       carry: document.getElementById('mStCarry').value,
       times: document.getElementById('mStTimes').value
     };
-    callApi('saveStudent', STATE.pin, payload, function(res) {
+    callApi('saveStudent', payload, function(res) {
       STATE.adminData = res;
       closeModal('studentModal');
       renderAdminView();
@@ -1152,7 +1250,7 @@
 
   function deleteStudent(row, name) {
     if (!confirm('حذف الطالب "' + name + '" نهائياً؟')) return;
-    callApi('deleteStudent', STATE.pin, { row: row }, function(res) {
+    callApi('deleteStudent', { row: row }, function(res) {
       STATE.adminData = res;
       renderAdminView();
       toast('🗑️ تم حذف الطالب');
@@ -1166,17 +1264,22 @@
       document.getElementById('payTeacherInp').value = st.teacher + ' (' + (st.isTasseesAccount ? 'شيت التأسيس' : 'شيت القرآن') + ')';
       document.getElementById('payTeacherInp').setAttribute('data-teacher', st.teacher);
       document.getElementById('payAmountInp').value = st.price;
+    } else {
+      document.getElementById('payTeacherInp').value = '';
+      document.getElementById('payTeacherInp').setAttribute('data-teacher', '');
+      document.getElementById('payAmountInp').value = '';
     }
   }
 
   function submitPayment() {
+    var student = document.getElementById('payStudentSel').value;
+    if (!student) { alert('اختر الطالب أولاً'); return; }
     var payload = {
       month: document.getElementById('payMonthSel').value,
-      student: document.getElementById('payStudentSel').value,
-      teacher: document.getElementById('payTeacherInp').getAttribute('data-teacher') || '',
+      student: student,
       amount: document.getElementById('payAmountInp').value
     };
-    callApi('addPayment', STATE.pin, payload, function(res) {
+    callApi('addPayment', payload, function(res) {
       STATE.adminData = res;
       renderAdminView();
       toast('✅ تم تسجيل الدفعة في شيت القسم وتحديث باقة الطالب');
@@ -1190,28 +1293,29 @@
       ? list.slice().reverse().map(function(p) {
           var dBadge = p.dept === 'تأسيس' ? 'bg-tassees' : 'bg-ok';
           return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee;font-size:13px;">' +
-            '<div><strong>' + p.student + '</strong> <span class="badge bg-ok">' + p.month + '</span> <span class="badge ' + dBadge + '">' + p.dept + '</span>' +
-            '<div style="color:#6b7280;font-size:11.5px;">المعلم: ' + p.teacher + '</div></div>' +
-            '<strong style="color:var(--primary);">' + (p.amount === 0 ? 'منحة (0)' : p.amount + ' ج.م') + '</strong></div>';
+            '<div><strong>' + esc(p.student) + '</strong> <span class="badge bg-ok">' + esc(p.month) + '</span> <span class="badge ' + dBadge + '">' + esc(p.dept) + '</span>' +
+            '<div style="color:#6b7280;font-size:11.5px;">المعلم: ' + esc(p.teacher) + '</div></div>' +
+            '<strong style="color:var(--primary);">' + (p.amount === 0 ? 'منحة (0)' : esc(p.amount) + ' ج.م') + '</strong></div>';
         }).join('')
       : '<div style="color:#6b7280;font-size:13px;padding:10px 0;">لا توجد مدفوعات مسجلة لهذا الاختيار.</div>';
   }
 
   function renderAdminTeachers() {
     var perms = STATE.adminData.perms;
-    document.getElementById('adminTeachersList').innerHTML = STATE.adminData.teachers.map(function(t) {
-      var safeName = t.name.replace(/'/g, "\\'");
-      var waBtn = t.phone ? '<a href="https://wa.me/' + t.phone + '" target="_blank" class="btn btn-sm btn-wa" style="text-decoration:none;">💬 واتساب</a>' : '';
+    document.getElementById('adminTeachersList').innerHTML = STATE.adminData.teachers.map(function(t, i) {
+      var wa = waDigits(t.phone);
+      var waBtn = wa ? '<a href="https://wa.me/' + wa + '" target="_blank" rel="noopener" class="btn btn-sm btn-wa" style="text-decoration:none;">💬 واتساب</a>' : '';
       var spBadge = t.isTasseesDept ? 'bg-tassees' : 'bg-ok';
+      var pinPart = t.pin ? '🔑 الكود: <b>' + esc(t.pin) + '</b> | ' : '';
       return '<div class="card">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
-        '<div><strong>' + t.name + '</strong> <span class="badge ' + spBadge + '">' + t.specialty + '</span>' +
-        '<div style="font-size:12px;color:var(--primary);margin-top:3px;">🔑 الكود: <b>' + t.pin + '</b> | 📱 ' + (t.phone || 'بدون رقم') + '</div></div></div>' +
+        '<div><strong>' + esc(t.name) + '</strong> <span class="badge ' + spBadge + '">' + esc(t.specialty) + '</span>' +
+        '<div style="font-size:12px;color:var(--primary);margin-top:3px;">' + pinPart + '📱 ' + esc(t.phone || 'بدون رقم') + '</div></div></div>' +
         '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
-        (perms.viewLogs ? '<button class="btn btn-sm btn-primary" type="button" onclick="openTeacherLogs(\'' + safeName + '\')">📊 متابعة الحصص والسجل</button>' : '') +
+        (perms.viewLogs ? '<button class="btn btn-sm btn-primary" type="button" onclick="openTeacherLogs(' + i + ')">📊 متابعة الحصص والسجل</button>' : '') +
         waBtn +
-        (perms.manageTeachers ? '<button class="btn btn-sm btn-outline" type="button" onclick="openEditTeacher(\'' + safeName + '\')">✏️ تعديل</button>' : '') +
-        (perms.manageTeachers ? '<button class="btn btn-sm btn-danger" type="button" onclick="openDeleteTeacher(\'' + safeName + '\')">🗑️ حذف</button>' : '') +
+        (perms.manageTeachers ? '<button class="btn btn-sm btn-outline" type="button" onclick="openEditTeacher(' + i + ')">✏️ تعديل</button>' : '') +
+        (perms.manageTeachers ? '<button class="btn btn-sm btn-danger" type="button" onclick="openDeleteTeacher(' + i + ')">🗑️ حذف</button>' : '') +
         '</div></div>';
     }).join('');
   }
@@ -1220,7 +1324,6 @@
     var res = STATE.activeTeacherLogsData;
     if (!res) return;
     var selectedMonth = document.getElementById('tLogsMonthSel').value || res.currentMonth;
-    var monthIdx = MONTHS.indexOf(selectedMonth);
 
     var mSum = (res.salarySummary || []).find(function(x) { return x.month === selectedMonth; });
     var totalHours = mSum
@@ -1230,28 +1333,27 @@
 
     document.getElementById('tLogsSalaryBox').innerHTML =
       '<div class="grid-2">' +
-      '<div class="stat-box"><div class="num">' + totalHours + '</div><div class="lbl">ساعات شهر ' + selectedMonth + '</div></div>' +
-      '<div class="stat-box"><div class="num">' + totalSalary + ' ج.م</div><div class="lbl">مرتب شهر ' + selectedMonth + '</div></div>' +
+      '<div class="stat-box"><div class="num">' + totalHours + '</div><div class="lbl">ساعات شهر ' + esc(selectedMonth) + '</div></div>' +
+      '<div class="stat-box"><div class="num">' + totalSalary + ' ج.م</div><div class="lbl">مرتب شهر ' + esc(selectedMonth) + '</div></div>' +
       '</div>';
 
-    var filteredLogs = (res.recentLogs || []).filter(function(l) {
-      if (l.month === selectedMonth) return true;
-      if (monthIdx !== -1 && String(l.month || '').indexOf(String(monthIdx + 1)) !== -1) return true;
-      return false;
-    });
+    // مطابقة دقيقة لاسم الشهر فقط (الفلتر القديم كان يخلط شهر 1 مع 10 و11 و12)
+    var filteredLogs = (res.recentLogs || []).filter(function(l) { return l.month === selectedMonth; });
 
     document.getElementById('tLogsModalList').innerHTML = filteredLogs.length
       ? filteredLogs.map(function(l) {
           var trBadge = l.track === 'تأسيس' ? 'bg-tassees' : 'bg-ok';
           return '<div style="padding:8px 0;border-bottom:1px solid #eee;font-size:13px;">' +
-            '<strong>' + l.student + '</strong> — <span class="badge bg-ok">' + l.status + '</span> <span class="badge ' + trBadge + '">' + l.track + '</span>' +
-            '<div style="color:#6b7280;font-size:11.5px;margin-top:2px;">' + l.date + ' | ' + l.month + ' | باقة ' + l.pkg + (l.notes ? ' | ' + l.notes : '') + '</div></div>';
+            '<strong>' + esc(l.student) + '</strong> — <span class="badge bg-ok">' + esc(l.status) + '</span> <span class="badge ' + trBadge + '">' + esc(l.track) + '</span>' +
+            '<div style="color:#6b7280;font-size:11.5px;margin-top:2px;">' + esc(l.date) + ' | ' + esc(l.month) + ' | باقة ' + esc(l.pkg) + (l.notes ? ' | ' + esc(l.notes) : '') + '</div></div>';
         }).join('')
-      : '<p style="color:#6b7280;font-size:13px;">لا توجد حصص مسجلة لهذا المعلم في شهر ' + selectedMonth + '.</p>';
+      : '<p style="color:#6b7280;font-size:13px;">لا توجد حصص مسجلة لهذا المعلم في شهر ' + esc(selectedMonth) + '.</p>';
   }
 
-  function openTeacherLogs(teacherName) {
-    callApi('teacherLogs', STATE.pin, { teacherName: teacherName }, function(res) {
+  function openTeacherLogs(i) {
+    var t = STATE.adminData.teachers[i];
+    if (!t) return;
+    callApi('teacherLogs', { teacherName: t.name }, function(res) {
       STATE.activeTeacherLogsData = res;
       document.getElementById('tLogsModalTitle').textContent = '📊 حصص وسجل: ' + res.teacherName;
       var defMonth = res.currentMonth || MONTHS[new Date().getMonth()];
@@ -1270,7 +1372,7 @@
       phone: combinePhone('newTeacherCode', 'newTeacherPhone'),
       customPin: document.getElementById('newTeacherPin').value
     };
-    callApi('addTeacher', STATE.pin, payload, function(res) {
+    callApi('addTeacher', payload, function(res) {
       STATE.adminData = res;
       document.getElementById('newTeacherName').value = '';
       document.getElementById('newTeacherPhone').value = '';
@@ -1280,8 +1382,8 @@
     });
   }
 
-  function openEditTeacher(name) {
-    var t = STATE.adminData.teachers.find(function(x) { return x.name === name; });
+  function openEditTeacher(i) {
+    var t = STATE.adminData.teachers[i];
     if (!t) return;
     document.getElementById('editTeacherOldName').value = t.name;
     document.getElementById('mTName').value = t.name;
@@ -1299,7 +1401,7 @@
       newPhone: combinePhone('mTCountryCode', 'mTPhone'),
       newPin: document.getElementById('mTPin').value
     };
-    callApi('editTeacher', STATE.pin, payload, function(res) {
+    callApi('editTeacher', payload, function(res) {
       STATE.adminData = res;
       closeModal('teacherModal');
       renderAdminView();
@@ -1307,20 +1409,24 @@
     });
   }
 
-  function openDeleteTeacher(teacherName) {
+  function openDeleteTeacher(i) {
+    var teacher = STATE.adminData.teachers[i];
+    if (!teacher) return;
+    var teacherName = teacher.name;
     STATE.deletingTeacher = teacherName;
     var sts = STATE.adminData.students.filter(function(s) { return s.teacher === teacherName; });
     var others = STATE.adminData.teachers.filter(function(t) { return t.name !== teacherName; });
     var opts = '<option value="">-- اختر المعلم البديل --</option>' +
-      others.map(function(t) { return '<option value="' + t.name + '">' + t.name + '</option>'; }).join('');
+      others.map(function(t) { return '<option value="' + esc(t.name) + '">' + esc(t.name) + '</option>'; }).join('');
     document.getElementById('delTeacherDesc').textContent = sts.length
       ? 'المعلم لديه (' + sts.length + ') طالب. اختر المعلم الجديد لكل طالب:'
       : 'لا يوجد طلاب مسجلون مع هذا المعلم.';
-    document.getElementById('delTeacherAssignList').innerHTML = sts.map(function(s, i) {
+    document.getElementById('delTeacherAssignList').innerHTML = sts.map(function(s, k) {
       return '<div style="margin-bottom:8px;padding:8px;background:#fffbeb;border-radius:8px;">' +
-        '<div style="font-weight:bold;font-size:13px;margin-bottom:4px;">' + s.name + '</div>' +
-        '<select id="dist_' + i + '" data-student="' + s.name + '" style="margin:0;">' + opts + '</select></div>';
+        '<div style="font-weight:bold;font-size:13px;margin-bottom:4px;">' + esc(s.name) + '</div>' +
+        '<select id="dist_' + k + '" data-student="' + esc(s.name) + '" style="margin:0;">' + opts + '</select></div>';
     }).join('');
+    document.getElementById('delTrashChk').checked = false;
     document.getElementById('delTeacherModal').classList.add('open');
   }
 
@@ -1331,7 +1437,8 @@
       if (!sels[i].value) { alert('يرجى اختيار معلم بديل لكل طالب'); return; }
       assigns[sels[i].getAttribute('data-student')] = sels[i].value;
     }
-    callApi('deleteTeacher', STATE.pin, {
+    if (!confirm('تأكيد حذف المعلم "' + STATE.deletingTeacher + '" نهائياً؟')) return;
+    callApi('deleteTeacher', {
       teacherName: STATE.deletingTeacher,
       assignments: assigns,
       trashFile: document.getElementById('delTrashChk').checked
@@ -1347,23 +1454,24 @@
     var sups = STATE.adminData.supervisors || [];
     document.getElementById('supervisorsList').innerHTML = sups.length
       ? sups.map(function(s) {
+          var row = Number(s.row);
           var dLabel = s.dept === 'tassees' ? 'قسم التأسيس' : (s.dept === 'quran' ? 'قسم القرآن الكريم' : 'القسمين معاً');
           var dBadge = s.dept === 'tassees' ? 'bg-tassees' : 'bg-ok';
           var stBadge = s.active ? '<span class="badge bg-ok">نشط</span>' : '<span class="badge bg-err">موقوف</span>';
           return '<div class="card">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;">' +
-            '<strong>' + s.name + '</strong><div>' + stBadge + ' <span class="badge ' + dBadge + '">' + dLabel + '</span></div></div>' +
-            '<div style="font-size:12px;color:var(--primary);margin:6px 0;">🔑 الكود: <b>' + s.pin + '</b> | 📱 ' + (s.phone || 'بدون رقم') + '</div>' +
+            '<strong>' + esc(s.name) + '</strong><div>' + stBadge + ' <span class="badge ' + dBadge + '">' + dLabel + '</span></div></div>' +
+            '<div style="font-size:12px;color:var(--primary);margin:6px 0;">🔑 الكود: <b>' + esc(s.pin) + '</b> | 📱 ' + esc(s.phone || 'بدون رقم') + '</div>' +
             '<div style="display:flex;gap:6px;">' +
-            '<button class="btn btn-sm btn-outline" type="button" onclick="openSupervisorModal(' + s.row + ')">✏️ تعديل الصلاحيات</button>' +
-            '<button class="btn btn-sm btn-danger" type="button" onclick="deleteSupervisor(' + s.row + ',\'' + s.name.replace(/'/g, "\\'") + '\')">🗑️ حذف</button>' +
+            '<button class="btn btn-sm btn-outline" type="button" onclick="openSupervisorModal(' + row + ')">✏️ تعديل الصلاحيات</button>' +
+            '<button class="btn btn-sm btn-danger" type="button" onclick="deleteSupervisor(' + row + ')">🗑️ حذف</button>' +
             '</div></div>';
         }).join('')
       : '<div class="card" style="text-align:center;color:#6b7280;font-size:13px;">جدول المشرفين فارغ حالياً. اضغط «إضافة مشرف جديد» لإنشاء أول مشرف وتحديد صلاحياته.</div>';
   }
 
   function openSupervisorModal(row) {
-    var sup = row ? (STATE.adminData.supervisors || []).find(function(x) { return x.row === row; }) : null;
+    var sup = row ? (STATE.adminData.supervisors || []).find(function(x) { return Number(x.row) === Number(row); }) : null;
     document.getElementById('supModalTitle').textContent = sup ? '✏️ تعديل بيانات وصلاحيات المشرف' : '🛡️ إضافة مشرف جديد';
     document.getElementById('editSupRow').value = sup ? sup.row : '';
     document.getElementById('mSupName').value = sup ? sup.name : '';
@@ -1399,7 +1507,7 @@
         accounts: document.getElementById('pAccounts').checked
       }
     };
-    callApi('saveSupervisor', STATE.pin, payload, function(res) {
+    callApi('saveSupervisor', payload, function(res) {
       STATE.adminData = res;
       closeModal('supervisorModal');
       renderAdminView();
@@ -1407,9 +1515,11 @@
     });
   }
 
-  function deleteSupervisor(row, name) {
-    if (!confirm('حذف المشرف "' + name + '" نهائياً؟')) return;
-    callApi('deleteSupervisor', STATE.pin, { row: row }, function(res) {
+  function deleteSupervisor(row) {
+    var sup = (STATE.adminData.supervisors || []).find(function(x) { return Number(x.row) === Number(row); });
+    if (!sup) return;
+    if (!confirm('حذف المشرف "' + sup.name + '" نهائياً؟')) return;
+    callApi('deleteSupervisor', { row: row }, function(res) {
       STATE.adminData = res;
       renderAdminView();
       toast('🗑️ تم حذف المشرف');
@@ -1424,9 +1534,11 @@
     document.querySelectorAll('#adminNav .nav-item').forEach(function(b) { b.classList.remove('active'); });
     btn.classList.add('active');
     if (tab === 'Accounts') {
-      if (STATE.adminData.dept === 'tassees') STATE.currentAccDept = 'tassees';
-      document.getElementById('accDeptTabs').classList.toggle('hidden', STATE.adminData.dept !== 'all');
-      loadAccounts();
+      var dept = STATE.adminData.dept;
+      if (dept === 'tassees') STATE.currentAccDept = 'tassees';
+      else if (dept === 'quran') STATE.currentAccDept = 'quran';
+      document.getElementById('accDeptTabs').classList.toggle('hidden', dept !== 'all');
+      loadAccounts(false);
     }
   }
 
@@ -1434,11 +1546,11 @@
     STATE.currentAccDept = dept;
     document.getElementById('deptBtnQuran').classList.toggle('active', dept === 'quran');
     document.getElementById('deptBtnTassees').classList.toggle('active', dept === 'tassees');
-    loadAccounts();
+    loadAccounts(false);
   }
 
-  function loadAccounts() {
-    callApi('getAccounts', STATE.pin, { dept: STATE.currentAccDept }, function(res) {
+  function loadAccounts(force) {
+    callApi('getAccounts', { dept: STATE.currentAccDept, force: force === true }, function(res) {
       STATE.accountsData = res;
       document.getElementById('accSectionTitle').textContent = res.dept === 'tassees'
         ? '📊 أرباح وخسائر قسم التأسيس' : '📊 أرباح وخسائر القرآن الكريم';
@@ -1455,18 +1567,19 @@
 
   function renderAccountsView() {
     var d = STATE.accountsData;
+    if (!d) return;
     var idx = Number(document.getElementById('accMonthSel').value);
     document.getElementById('expensesEditorCard').classList.toggle('hidden', idx === 12);
 
     document.getElementById('plSummaryCards').innerHTML =
       '<div class="grid-2" style="margin-bottom:8px;">' +
-      '<div class="stat-box"><div class="num" style="color:#16a34a;">' + d.revenue[idx] + '</div><div class="lbl">تحصيلات القسم</div></div>' +
-      '<div class="stat-box"><div class="num" style="color:#dc2626;">' + d.salaries[idx] + '</div><div class="lbl">مرتبات المعلمين</div></div>' +
-      '<div class="stat-box"><div class="num" style="color:#d97706;">' + d.totalAdminExp[idx] + '</div><div class="lbl">مصروفات الإدارة</div></div>' +
-      '<div class="stat-box"><div class="num" style="color:var(--primary);">' + d.netProfit[idx] + '</div><div class="lbl">صافي ربح القسم</div></div>' +
+      '<div class="stat-box"><div class="num" style="color:#16a34a;">' + esc(d.revenue[idx]) + '</div><div class="lbl">تحصيلات القسم</div></div>' +
+      '<div class="stat-box"><div class="num" style="color:#dc2626;">' + esc(d.salaries[idx]) + '</div><div class="lbl">مرتبات المعلمين</div></div>' +
+      '<div class="stat-box"><div class="num" style="color:#d97706;">' + esc(d.totalAdminExp[idx]) + '</div><div class="lbl">مصروفات الإدارة</div></div>' +
+      '<div class="stat-box"><div class="num" style="color:var(--primary);">' + esc(d.netProfit[idx]) + '</div><div class="lbl">صافي ربح القسم</div></div>' +
       '</div>' +
       '<div style="font-size:12.5px;background:#faf7f4;padding:8px;border-radius:8px;">' +
-      '<b>الحالة:</b> ' + (d.monthStatus[idx] || '-') + ' | <b>التشخيص:</b> ' + (d.deficitReason[idx] || '-') + '</div>';
+      '<b>الحالة:</b> ' + esc(d.monthStatus[idx] || '-') + ' | <b>التشخيص:</b> ' + esc(d.deficitReason[idx] || '-') + '</div>';
 
     if (idx < 12) {
       document.getElementById('expAds').value = parseCleanNum(d.ads[idx]);
@@ -1474,16 +1587,14 @@
       document.getElementById('expEsraa').value = parseCleanNum(d.esraa[idx]);
       document.getElementById('expOther').value = parseCleanNum(d.otherExp[idx]);
 
-      var mName = MONTHS[idx];
-      document.getElementById('payrollList').innerHTML = d.teachersPayroll.map(function(tp) {
+      document.getElementById('payrollList').innerHTML = d.teachersPayroll.map(function(tp, i) {
         var mObj = tp.monthly[idx];
-        var safeName = tp.name.replace(/'/g, "\\'");
         var rateBtns = d.dept === 'tassees'
-          ? '<button class="btn btn-sm btn-outline" type="button" onclick="editHourlyRate(\'' + safeName + '\', \'' + mName + '\', \'تأسيس\')">سعر التأسيس</button>' +
-            '<button class="btn btn-sm btn-outline" type="button" onclick="editHourlyRate(\'' + safeName + '\', \'' + mName + '\', \'قرآن\')">سعر القرآن</button>'
-          : '<button class="btn btn-sm btn-outline" type="button" onclick="editHourlyRate(\'' + safeName + '\', \'' + mName + '\', \'قرآن\')">تعديل السعر</button>';
+          ? '<button class="btn btn-sm btn-outline" type="button" onclick="editHourlyRate(' + i + ', \'تأسيس\')">سعر التأسيس</button>' +
+            '<button class="btn btn-sm btn-outline" type="button" onclick="editHourlyRate(' + i + ', \'قرآن\')">سعر القرآن</button>'
+          : '<button class="btn btn-sm btn-outline" type="button" onclick="editHourlyRate(' + i + ', \'قرآن\')">تعديل السعر</button>';
         return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee;font-size:13px;">' +
-          '<div><strong>' + tp.name + '</strong><div style="color:#6b7280;font-size:11.5px;">' + mObj.hours + ' ساعة | المرتب: <b>' + mObj.salary + ' ج.م</b></div></div>' +
+          '<div><strong>' + esc(tp.name) + '</strong><div style="color:#6b7280;font-size:11.5px;">' + esc(mObj.hours) + ' ساعة | المرتب: <b>' + esc(mObj.salary) + ' ج.م</b></div></div>' +
           '<div style="display:flex;gap:4px;">' + rateBtns + '</div></div>';
       }).join('');
     }
@@ -1497,23 +1608,27 @@
       esraa: document.getElementById('expEsraa').value,
       other: document.getElementById('expOther').value
     };
-    callApi('saveExpenses', STATE.pin, { dept: STATE.currentAccDept, monthIndex: idx, expenses: expenses }, function(res) {
+    callApi('saveExpenses', { dept: STATE.currentAccDept, monthIndex: idx, expenses: expenses }, function(res) {
       STATE.accountsData = res;
       renderAccountsView();
       toast('✅ تم حفظ المصروفات وتحديث صافي الربح');
     });
   }
 
-  function editHourlyRate(teacherName, monthName, trackType) {
+  function editHourlyRate(i, trackType) {
+    var tp = STATE.accountsData.teachersPayroll[i];
+    var idx = Number(document.getElementById('accMonthSel').value);
+    if (!tp || idx > 11) return;
+    var monthName = MONTHS[idx];
     var defVal = trackType === 'تأسيس' ? '80' : '60';
-    var rate = prompt('سعر ساعة (' + trackType + ') الجديد للمعلم (' + teacherName + ') في شهر (' + monthName + '):', defVal);
+    var rate = prompt('سعر ساعة (' + trackType + ') الجديد للمعلم (' + tp.name + ') في شهر (' + monthName + ') فقط:', defVal);
     if (rate === null || rate === '') return;
-    callApi('updateRate', STATE.pin, {
-      dept: STATE.currentAccDept, teacherName: teacherName, monthName: monthName, trackType: trackType, newRate: rate
+    callApi('updateRate', {
+      dept: STATE.currentAccDept, teacherName: tp.name, monthName: monthName, trackType: trackType, newRate: rate
     }, function(res) {
       STATE.accountsData = res;
       renderAccountsView();
-      toast('✅ تم تحديث سعر الساعة والمرتب');
+      toast('✅ تم تحديث سعر الساعة والمرتب لشهر ' + monthName);
     });
   }
 </script>
