@@ -10,14 +10,14 @@
   "lang": "ar",
   "icons": [
     {
-      "src": "https://drive.google.com/thumbnail?id=1sL5x2t9GXaUGw_U5Gjw9IMCAwdt42fVc&sz=w192",
+      "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/jpeg"
+      "type": "image/png"
     },
     {
-      "src": "https://drive.google.com/thumbnail?id=1sL5x2t9GXaUGw_U5Gjw9IMCAwdt42fVc&sz=w512",
+      "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/png"
     }
   ]
 }
