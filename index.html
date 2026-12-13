@@ -584,6 +584,11 @@
     ['886','🇹🇼 تايوان (+886)'],['679','🇫🇯 فيجي (+679)'],['675','🇵🇬 بابوا غينيا الجديدة (+675)']
   ];
 
+  function cleanNumVal(v) {
+    var n = parseFloat(String(v || '0').replace(/[^\d.]/g, ''));
+    return isNaN(n) ? 0 : n;
+  }
+
   function populateCountrySelects() {
     var html = WORLD_COUNTRIES.map(function(c) {
       return '<option value="' + c[0] + '">' + c[1] + '</option>';
@@ -619,7 +624,7 @@
   }
 
   function getSubInfo(studentObj) {
-    var leftNum = Number(studentObj.left);
+    var leftNum = cleanNumVal(studentObj.left);
     var statusText = String(studentObj.status || '');
     var isEnded = leftNum <= 0 || statusText.indexOf('انته') !== -1 || statusText.indexOf('منته') !== -1;
     var isLast = !isEnded && leftNum === 1;
@@ -684,7 +689,7 @@
     if (STATE.seenAlertKeys.indexOf(key) !== -1) return;
     STATE.seenAlertKeys.push(key);
 
-    var title = Number(alertObj.left) <= 0
+    var title = cleanNumVal(alertObj.left) <= 0
       ? '⛔ انتهت باقة الطالب: ' + alertObj.student
       : '⚠️ باقي حصة واحدة للطالب: ' + alertObj.student;
     var body = 'المعلم: ' + alertObj.teacher + ' | القسم: ' + alertObj.dept + ' | الحالة: ' + alertObj.status;
@@ -841,7 +846,7 @@
     }).join('');
 
     document.getElementById('teacherSalaryList').innerHTML = d.salarySummary.map(function(r) {
-      var detail = Number(r.tasseesHours) > 0
+      var detail = cleanNumVal(r.tasseesHours) > 0
         ? ('قرآن: ' + r.quranHours + ' س × ' + r.quranRate + ' + تأسيس: ' + r.tasseesHours + ' س × ' + r.tasseesRate)
         : (r.quranHours + ' ساعة × ' + r.quranRate + ' ج');
       return '<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #eee;font-size:13px;">' +
@@ -907,7 +912,7 @@
 
     var alerts = d.alerts || [];
     alerts.forEach(function(a) {
-      if (Number(a.left) <= 0 || Number(a.left) === 1) {
+      if (cleanNumVal(a.left) <= 0 || cleanNumVal(a.left) === 1) {
         notifyPackageChangeBrowser(a);
       }
     });
@@ -961,7 +966,7 @@
       ? alerts.map(function(a) {
           var safeSt = a.student.replace(/'/g, "\\'");
           var safeT = a.teacher.replace(/'/g, "\\'");
-          var isEnded = Number(a.left) <= 0;
+          var isEnded = cleanNumVal(a.left) <= 0;
           var cls = isEnded ? 'bg-err' : 'bg-warn';
           var headLabel = isEnded ? '⛔ انتهت باقة الطالب' : '⚠️ باقي حصة واحدة';
           return '<div class="card" style="padding:10px;">' +
@@ -1219,9 +1224,9 @@
 
     var mSum = (res.salarySummary || []).find(function(x) { return x.month === selectedMonth; });
     var totalHours = mSum
-      ? (Number(mSum.totalHours) || (Number(mSum.quranHours || 0) + Number(mSum.tasseesHours || 0)))
+      ? (cleanNumVal(mSum.totalHours) || (cleanNumVal(mSum.quranHours) + cleanNumVal(mSum.tasseesHours)))
       : 0;
-    var totalSalary = mSum ? (mSum.total || 0) : 0;
+    var totalSalary = mSum ? cleanNumVal(mSum.total) : 0;
 
     document.getElementById('tLogsSalaryBox').innerHTML =
       '<div class="grid-2">' +
