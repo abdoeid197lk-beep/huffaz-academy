@@ -238,10 +238,10 @@
           </div>
         </div>
 
-        <!-- أولا: ما تم إنجازه اليوم -->
+        <!-- أولاً: ما تم إنجازه اليوم -->
         <div class="card-title" style="margin-top:6px;">✅ أولاً: ما تم إنجازه في الحصة</div>
 
-        <!-- جزء القرآن (يظهر فقط لمن تخصصه قرآن أو مشترك) -->
+        <!-- جزء القرآن -->
         <div id="quranCompletedBlock" class="section-box hidden">
           <div class="section-head">
             <span>📖 إنجاز القرآن الكريم</span>
@@ -302,7 +302,7 @@
           </div>
         </div>
 
-        <!-- جزء التأسيس (يظهر فقط لمن تخصصه تأسيس أو مشترك) -->
+        <!-- جزء التأسيس -->
         <div id="tasseesCompletedBlock" class="section-box hidden">
           <div class="section-head">
             <label class="chk-row" style="margin:0;">
@@ -611,6 +611,25 @@
   var API_URL = 'https://academy-api.abdo-eid197lk.workers.dev';
   var ONESIGNAL_APP_ID = 'f75d83f8-0893-4061-8dd8-b68910fbba03';
 
+  var ACTION_ROUTES = {
+    login: '/api/login',
+    refreshAdmin: '/api/admin/overview',
+    logSession: '/api/sessions',
+    studentReport: '/api/reports/student',
+    saveStudent: '/api/students',
+    deleteStudent: '/api/students/delete',
+    addPayment: '/api/payments',
+    addTeacher: '/api/users',
+    editTeacher: '/api/users/update',
+    deleteTeacher: '/api/users/delete',
+    teacherLogs: '/api/teachers/logs',
+    saveSupervisor: '/api/supervisors',
+    deleteSupervisor: '/api/supervisors/delete',
+    getAccounts: '/api/accounts',
+    saveExpenses: '/api/expenses',
+    updateRate: '/api/rate-overrides'
+  };
+
   var SURAHS = [
     [1,'الفاتحة',7],[2,'البقرة',286],[3,'آل عمران',200],[4,'النساء',176],[5,'المائدة',120],[6,'الأنعام',165],[7,'الأعراف',206],[8,'الأنفال',75],[9,'التوبة',129],[10,'يونس',109],
     [11,'هود',123],[12,'يوسف',111],[13,'الرعد',43],[14,'إبراهيم',52],[15,'الحجر',99],[16,'النحل',128],[17,'الإسراء',111],[18,'الكهف',110],[19,'مريم',98],[20,'طه',135],
@@ -683,7 +702,8 @@
 
   function callApi(action, pin, payload, onSuccess, onError) {
     showLoader(true);
-    fetch(API_URL, {
+    var endpoint = ACTION_ROUTES[action] || ('/api/' + action);
+    fetch(API_URL + endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: action, pin: pin, payload: payload || {} })
@@ -727,7 +747,6 @@
     document.getElementById(boxId).classList.toggle('hidden', !checked);
   }
 
-  // ========== بناء صفوف السور وضبط الآيات حسب عدد آيات السورة ==========
   function buildSurahOptions(selectedNum) {
     return SURAHS.map(function(s) {
       var sel = Number(selectedNum) === s[0] ? 'selected' : '';
@@ -808,7 +827,6 @@
     return out;
   }
 
-  // ========== مزامنة ظهور أجزاء التقرير حسب تخصص المعلم والقسم ==========
   function getEffectiveDepartment() {
     if (!STATE.session) return 'quran';
     if (STATE.session.role === 'teacher') {
@@ -831,7 +849,6 @@
     document.getElementById('tasseesNextBlock').classList.toggle('hidden', !showTassees);
   }
 
-  // ========== جلب آخر تكليف للتعبئة التلقائية ==========
   function fetchLastAssignment(studentId) {
     STATE.lastAssignmentCache = null;
     document.getElementById('lastAssignBanner').classList.add('hidden');
@@ -1050,7 +1067,6 @@
     var tasseesCompText = hasTassees ? document.getElementById('tasseesCompletedInp').value.trim() : '';
     var tasseesNextText = showTassees ? document.getElementById('tasseesNextInp').value.trim() : '';
 
-    // إلزامية تقرير التسميع / الإنجاز
     if (!hasNew && !hasNear && !hasFar && !hasTassees) {
       alert('تقرير التسميع والإنجاز إجباري: يرجى تفعيل قسم واحد على الأقل لما تم إنجازه في الحصة');
       return;
