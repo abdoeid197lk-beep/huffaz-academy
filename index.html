@@ -209,9 +209,8 @@
         <label>اختر الطالب</label>
         <select id="logStudentSel" onchange="onTeacherStudentChange()"></select>
 
-        <div id="lastAssignBanner" class="hidden" style="background:#fef3c7;border:1px solid #f59e0b;color:#78350f;padding:9px 11px;border-radius:10px;font-size:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <span id="lastAssignText">تم جلب آخر تكليف للطالب تلقائياً.</span>
-          <button type="button" class="btn btn-sm btn-outline" onclick="applyLastAssignmentToCompleted()">تعبئة المنجز من التكليف</button>
+        <div id="lastAssignNotice" class="hidden" style="background:#fef3c7;border:1px solid #f59e0b;color:#78350f;padding:8px 11px;border-radius:10px;font-size:12px;margin-bottom:10px;">
+          <span id="lastAssignText">تم ملء ما تم إنجازه تلقائياً من تكليف الحصة السابقة.</span>
         </div>
 
         <div id="logTrackBox" class="hidden">
@@ -241,13 +240,11 @@
         <!-- أولاً: ما تم إنجازه اليوم -->
         <div class="card-title" style="margin-top:6px;">✅ أولاً: ما تم إنجازه في الحصة</div>
 
-        <!-- جزء القرآن -->
         <div id="quranCompletedBlock" class="section-box hidden">
           <div class="section-head">
             <span>📖 إنجاز القرآن الكريم</span>
           </div>
 
-          <!-- جديد -->
           <div class="section-box" style="background:#faf7f4;">
             <div class="section-head">
               <label class="chk-row" style="margin:0;">
@@ -265,7 +262,6 @@
             </div>
           </div>
 
-          <!-- ماضي قريب -->
           <div class="section-box" style="background:#faf7f4;">
             <div class="section-head">
               <label class="chk-row" style="margin:0;">
@@ -283,7 +279,6 @@
             </div>
           </div>
 
-          <!-- ماضي بعيد -->
           <div class="section-box" style="background:#faf7f4;margin-bottom:0;">
             <div class="section-head">
               <label class="chk-row" style="margin:0;">
@@ -302,7 +297,6 @@
           </div>
         </div>
 
-        <!-- جزء التأسيس -->
         <div id="tasseesCompletedBlock" class="section-box hidden">
           <div class="section-head">
             <label class="chk-row" style="margin:0;">
@@ -320,15 +314,52 @@
           </div>
         </div>
 
-        <!-- ثانياً: تكليف الحصة القادمة -->
+        <!-- ثانياً: تكليف الحصة القادمة (مقسّم مثل إنجاز القرآن) -->
         <div class="card-title" style="margin-top:8px;">📌 ثانياً: تكليف الحصة القادمة</div>
 
         <div id="quranNextBlock" class="section-box hidden">
           <div class="section-head">
             <span>📖 تكليف القرآن للحصة القادمة</span>
           </div>
-          <div id="nextQuranList"></div>
-          <button type="button" class="btn btn-sm btn-outline" onclick="addSurahRow('nextQuranList', 'new')">+ إضافة سورة للتكليف القادم</button>
+
+          <div class="section-box" style="background:#faf7f4;">
+            <div class="section-head">
+              <label class="chk-row" style="margin:0;">
+                <input type="checkbox" id="togNextNew" onchange="toggleSubSection('nextNewBox', this.checked)">
+                <span>جديد</span>
+              </label>
+            </div>
+            <div id="nextNewBox" class="hidden">
+              <div id="nextNewList"></div>
+              <button type="button" class="btn btn-sm btn-outline" onclick="addSurahRow('nextNewList', 'new')">+ إضافة سورة (جديد)</button>
+            </div>
+          </div>
+
+          <div class="section-box" style="background:#faf7f4;">
+            <div class="section-head">
+              <label class="chk-row" style="margin:0;">
+                <input type="checkbox" id="togNextNear" onchange="toggleSubSection('nextNearBox', this.checked)">
+                <span>ماضي قريب</span>
+              </label>
+            </div>
+            <div id="nextNearBox" class="hidden">
+              <div id="nextNearList"></div>
+              <button type="button" class="btn btn-sm btn-outline" onclick="addSurahRow('nextNearList', 'near_past')">+ إضافة سورة (ماضي قريب)</button>
+            </div>
+          </div>
+
+          <div class="section-box" style="background:#faf7f4;margin-bottom:0;">
+            <div class="section-head">
+              <label class="chk-row" style="margin:0;">
+                <input type="checkbox" id="togNextFar" onchange="toggleSubSection('nextFarBox', this.checked)">
+                <span>ماضي بعيد</span>
+              </label>
+            </div>
+            <div id="nextFarBox" class="hidden">
+              <div id="nextFarList"></div>
+              <button type="button" class="btn btn-sm btn-outline" onclick="addSurahRow('nextFarList', 'far_past')">+ إضافة سورة (ماضي بعيد)</button>
+            </div>
+          </div>
         </div>
 
         <div id="tasseesNextBlock" class="section-box hidden">
@@ -507,6 +538,7 @@
 <div id="teacherLogsModal" class="modal-bg">
   <div class="modal-sheet">
     <h3 id="tLogsModalTitle" style="margin-top:0;">📊 متابعة حصص المعلم</h3>
+    <input type="hidden" id="activeLogsTeacherName">
     <div id="tLogsSalaryBox" style="margin-bottom:10px;"></div>
     <div class="card-title">آخر الحصص المسجلة:</div>
     <div id="tLogsModalList"></div>
@@ -539,6 +571,7 @@
       <label class="chk-row"><input type="checkbox" id="pPayments" checked> تسجيل المدفوعات والمنح</label>
       <label class="chk-row"><input type="checkbox" id="pManageT"> إضافة وتعديل وحذف المعلمين</label>
       <label class="chk-row"><input type="checkbox" id="pViewLogs" checked> متابعة حصص المعلمين وتقارير الواتساب</label>
+      <label class="chk-row"><input type="checkbox" id="pDeleteSess"> حذف الحصص المسجلة</label>
       <label class="chk-row"><input type="checkbox" id="pAccounts"> الاطلاع على الحسابات والأرباح</label>
       <label class="chk-row"><input type="checkbox" id="pActive" checked> الحساب نشط (مسموح بالدخول)</label>
     </div>
@@ -615,6 +648,7 @@
     login: '/api/login',
     refreshAdmin: '/api/admin/overview',
     logSession: '/api/sessions',
+    deleteSession: '/api/sessions/delete',
     studentReport: '/api/reports/student',
     saveStudent: '/api/students',
     deleteStudent: '/api/students/delete',
@@ -651,7 +685,7 @@
   var STATE = {
     pin: '', session: null, teacherData: null, adminData: null,
     accountsData: null, currentAccDept: 'quran', currentWaPhone: '',
-    deletingTeacher: '', lastAssignmentCache: null
+    deletingTeacher: ''
   };
 
   var MONTHS = ['يناير','فبراير','مارس','إبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
@@ -849,74 +883,83 @@
     document.getElementById('tasseesNextBlock').classList.toggle('hidden', !showTassees);
   }
 
-  function fetchLastAssignment(studentId) {
-    STATE.lastAssignmentCache = null;
-    document.getElementById('lastAssignBanner').classList.add('hidden');
+  function resetCompletedForm() {
+    ['togCompNew','togCompNear','togCompFar','togCompTassees'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.checked = false;
+    });
+    ['compNewBox','compNearBox','compFarBox','compTasseesBox'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    });
+    ['compNewList','compNearList','compFarList'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.innerHTML = '';
+    });
+    var tInp = document.getElementById('tasseesCompletedInp');
+    if (tInp) tInp.value = '';
+    document.getElementById('lastAssignNotice').classList.add('hidden');
+  }
+
+  function autoFillCompletedFromAssignment(assignment) {
+    resetCompletedForm();
+    if (!assignment) return;
+
+    var eff = getEffectiveDepartment();
+    var filledAny = false;
+
+    if ((eff === 'quran' || eff === 'both') && Array.isArray(assignment.items) && assignment.items.length > 0) {
+      assignment.items.forEach(function(it) {
+        if (it.section_type === 'near_past') {
+          document.getElementById('togCompNear').checked = true;
+          toggleSubSection('compNearBox', true);
+          addSurahRow('compNearList', 'near_past', it);
+          filledAny = true;
+        } else if (it.section_type === 'far_past') {
+          document.getElementById('togCompFar').checked = true;
+          toggleSubSection('compFarBox', true);
+          addSurahRow('compFarList', 'far_past', it);
+          filledAny = true;
+        } else {
+          document.getElementById('togCompNew').checked = true;
+          toggleSubSection('compNewBox', true);
+          addSurahRow('compNewList', 'new', it);
+          filledAny = true;
+        }
+      });
+    }
+
+    if ((eff === 'tassees' || eff === 'both') && assignment.next_tassees_assignment) {
+      document.getElementById('togCompTassees').checked = true;
+      toggleSubSection('compTasseesBox', true);
+      document.getElementById('tasseesCompletedInp').value = assignment.next_tassees_assignment;
+      filledAny = true;
+    }
+
+    if (filledAny) {
+      document.getElementById('lastAssignNotice').classList.remove('hidden');
+    }
+  }
+
+  function fetchAndAutoFillLastAssignment(studentId) {
+    resetCompletedForm();
     if (!studentId) return;
 
     fetch(API_URL + '/api/students/' + encodeURIComponent(studentId) + '/last-assignment')
       .then(function(r) { return r.json(); })
       .then(function(data) {
         if (data && data.has_previous && data.assignment) {
-          STATE.lastAssignmentCache = data.assignment;
-          var parts = [];
-          if (Array.isArray(data.assignment.items) && data.assignment.items.length > 0) {
-            data.assignment.items.forEach(function(it) {
-              parts.push(it.surah_name + ' (' + it.from_ayah + '-' + it.to_ayah + ')');
-            });
-          }
-          if (data.assignment.next_tassees_assignment) {
-            parts.push('تأسيس: ' + data.assignment.next_tassees_assignment);
-          }
-          document.getElementById('lastAssignText').textContent =
-            'تكليف الحصة السابقة: ' + (parts.join(' | ') || 'متاح للتعبئة');
-          document.getElementById('lastAssignBanner').classList.remove('hidden');
+          autoFillCompletedFromAssignment(data.assignment);
         }
       })
       .catch(function() {});
-  }
-
-  function applyLastAssignmentToCompleted() {
-    var a = STATE.lastAssignmentCache;
-    if (!a) return;
-    var eff = getEffectiveDepartment();
-
-    if ((eff === 'quran' || eff === 'both') && Array.isArray(a.items)) {
-      document.getElementById('compNewList').innerHTML = '';
-      document.getElementById('compNearList').innerHTML = '';
-      document.getElementById('compFarList').innerHTML = '';
-
-      a.items.forEach(function(it) {
-        if (it.section_type === 'near_past') {
-          document.getElementById('togCompNear').checked = true;
-          toggleSubSection('compNearBox', true);
-          addSurahRow('compNearList', 'near_past', it);
-        } else if (it.section_type === 'far_past') {
-          document.getElementById('togCompFar').checked = true;
-          toggleSubSection('compFarBox', true);
-          addSurahRow('compFarList', 'far_past', it);
-        } else {
-          document.getElementById('togCompNew').checked = true;
-          toggleSubSection('compNewBox', true);
-          addSurahRow('compNewList', 'new', it);
-        }
-      });
-    }
-
-    if ((eff === 'tassees' || eff === 'both') && a.next_tassees_assignment) {
-      document.getElementById('togCompTassees').checked = true;
-      toggleSubSection('compTasseesBox', true);
-      document.getElementById('tasseesCompletedInp').value = a.next_tassees_assignment;
-    }
-
-    toast('✅ تم تعبئة ما تم إنجازه من تكليف الحصة السابقة');
   }
 
   function onTeacherStudentChange() {
     var sel = document.getElementById('logStudentSel');
     var opt = sel.options[sel.selectedIndex];
     var stId = opt ? (opt.getAttribute('data-id') || opt.value) : '';
-    fetchLastAssignment(stId);
+    fetchAndAutoFillLastAssignment(stId);
   }
 
   function doLogin() {
@@ -979,7 +1022,7 @@
 
   function logout() {
     try { localStorage.removeItem('academy_pin'); } catch(e) {}
-    STATE = { pin: '', session: null, teacherData: null, adminData: null, accountsData: null, currentAccDept: 'quran', currentWaPhone: '', deletingTeacher: '', lastAssignmentCache: null };
+    STATE = { pin: '', session: null, teacherData: null, adminData: null, accountsData: null, currentAccDept: 'quran', currentWaPhone: '', deletingTeacher: '' };
     document.getElementById('pinInput').value = '';
     document.getElementById('appShell').classList.add('hidden');
     document.getElementById('loginScreen').classList.remove('hidden');
@@ -1063,7 +1106,19 @@
     if (hasNear) compQuranItems = compQuranItems.concat(collectItemsFromContainer('compNearList', 'near_past'));
     if (hasFar) compQuranItems = compQuranItems.concat(collectItemsFromContainer('compFarList', 'far_past'));
 
-    var nextQuranItems = showQuran ? collectItemsFromContainer('nextQuranList', 'new') : [];
+    var nextQuranItems = [];
+    if (showQuran) {
+      if (document.getElementById('togNextNew').checked) {
+        nextQuranItems = nextQuranItems.concat(collectItemsFromContainer('nextNewList', 'new'));
+      }
+      if (document.getElementById('togNextNear').checked) {
+        nextQuranItems = nextQuranItems.concat(collectItemsFromContainer('nextNearList', 'near_past'));
+      }
+      if (document.getElementById('togNextFar').checked) {
+        nextQuranItems = nextQuranItems.concat(collectItemsFromContainer('nextFarList', 'far_past'));
+      }
+    }
+
     var tasseesCompText = hasTassees ? document.getElementById('tasseesCompletedInp').value.trim() : '';
     var tasseesNextText = showTassees ? document.getElementById('tasseesNextInp').value.trim() : '';
 
@@ -1112,16 +1167,18 @@
     callApi('logSession', STATE.pin, payload, function(res) {
       if (res.teacherData) STATE.teacherData = res.teacherData;
       document.getElementById('logNotes').value = '';
-      document.getElementById('tasseesCompletedInp').value = '';
       document.getElementById('tasseesNextInp').value = '';
-      ['togCompNew','togCompNear','togCompFar','togCompTassees'].forEach(function(id) {
-        document.getElementById(id).checked = false;
+      ['togNextNew','togNextNear','togNextFar'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.checked = false;
       });
-      ['compNewBox','compNearBox','compFarBox','compTasseesBox'].forEach(function(id) {
-        document.getElementById(id).classList.add('hidden');
+      ['nextNewBox','nextNearBox','nextFarBox'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
       });
-      ['compNewList','compNearList','compFarList','nextQuranList'].forEach(function(id) {
-        document.getElementById(id).innerHTML = '';
+      ['nextNewList','nextNearList','nextFarList'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.innerHTML = '';
       });
       renderTeacherView();
       toast(res.alertMsg || '✅ تم حفظ الحصة والتقرير بنجاح');
@@ -1312,7 +1369,7 @@
 
   function deleteStudent(row, name) {
     if (!confirm('حذف الطالب "' + name + '" نهائياً؟')) return;
-    callApi('deleteStudent', STATE.pin, { row: row }, function(res) {
+    callApi('deleteStudent', STATE.pin, { row: row, studentName: name }, function(res) {
       STATE.adminData = res;
       renderAdminView();
       toast('🗑️ تم حذف الطالب');
@@ -1377,24 +1434,42 @@
   }
 
   function openTeacherLogs(teacherName) {
+    document.getElementById('activeLogsTeacherName').value = teacherName;
+    var perms = (STATE.adminData && STATE.adminData.perms) || {};
     callApi('teacherLogs', STATE.pin, { teacherName: teacherName }, function(res) {
       document.getElementById('tLogsModalTitle').textContent = '📊 حصص وسجل: ' + res.teacherName;
       var curM = (res.salarySummary || []).find(function(x) { return x.month === res.currentMonth; }) || (res.salarySummary && res.salarySummary[0]);
+      var curHours = curM ? (+((curM.quranHours || 0) + (curM.tasseesHours || 0)).toFixed(2)) : 0;
       document.getElementById('tLogsSalaryBox').innerHTML =
         '<div class="grid-2">' +
-        '<div class="stat-box"><div class="num">' + (curM ? curM.totalHours : 0) + '</div><div class="lbl">ساعات شهر ' + res.currentMonth + '</div></div>' +
+        '<div class="stat-box"><div class="num">' + curHours + '</div><div class="lbl">ساعات شهر ' + res.currentMonth + '</div></div>' +
         '<div class="stat-box"><div class="num">' + (res.students ? res.students.length : 0) + '</div><div class="lbl">عدد الطلاب</div></div>' +
         '</div>';
 
       document.getElementById('tLogsModalList').innerHTML = (res.recentLogs && res.recentLogs.length)
         ? res.recentLogs.map(function(l) {
             var trBadge = l.track === 'تأسيس' ? 'bg-tassees' : 'bg-ok';
+            var delBtn = perms.deleteSessions && l.id
+              ? '<button class="btn btn-sm btn-danger" type="button" style="margin-top:6px;" onclick="deleteSessionRecord(\'' + l.id + '\',\'' + (l.student || '').replace(/'/g, "\\'") + '\')">🗑️ حذف الحصة</button>'
+              : '';
             return '<div style="padding:8px 0;border-bottom:1px solid #eee;font-size:13px;">' +
               '<strong>' + l.student + '</strong> — <span class="badge bg-ok">' + l.status + '</span> <span class="badge ' + trBadge + '">' + l.track + '</span>' +
-              '<div style="color:#6b7280;font-size:11.5px;margin-top:2px;">' + l.date + ' | ' + l.month + ' | باقة ' + l.pkg + (l.notes ? ' | ' + l.notes : '') + '</div></div>';
+              '<div style="color:#6b7280;font-size:11.5px;margin-top:2px;">' + l.date + ' | ' + l.month + ' | باقة ' + l.pkg + (l.notes ? ' | ' + l.notes : '') + '</div>' +
+              delBtn + '</div>';
           }).join('')
         : '<p style="color:#6b7280;font-size:13px;">لم يسجل هذا المعلم أي حصص بعد.</p>';
       document.getElementById('teacherLogsModal').classList.add('open');
+    });
+  }
+
+  function deleteSessionRecord(sessionId, studentName) {
+    if (!confirm('هل أنت متأكد من حذف حصة الطالب "' + studentName + '" نهائياً؟')) return;
+    callApi('deleteSession', STATE.pin, { sessionId: sessionId }, function(res) {
+      STATE.adminData = res;
+      renderAdminView();
+      var activeTeacher = document.getElementById('activeLogsTeacherName').value;
+      if (activeTeacher) openTeacherLogs(activeTeacher);
+      toast('🗑️ تم حذف الحصة وتحديث الباقة');
     });
   }
 
@@ -1491,7 +1566,7 @@
             '<div style="font-size:12px;color:var(--primary);margin:6px 0;">🔑 الكود: <b>' + s.pin + '</b> | 📱 ' + (s.phone || 'بدون رقم') + '</div>' +
             '<div style="display:flex;gap:6px;">' +
             '<button class="btn btn-sm btn-outline" type="button" onclick="openSupervisorModal(' + s.row + ')">✏️ تعديل الصلاحيات</button>' +
-            '<button class="btn btn-sm btn-danger" type="button" onclick="deleteSupervisor(' + s.row + ',\'' + s.name.replace(/'/g, "\\'") + '\')">🗑️ حذف</button>' +
+            '<button class="btn btn-sm btn-danger" type="button" onclick="deleteSupervisor(' + s.row + ',\'' + s.name.replace(/'/g, "\\'") + '\',\'' + (s.id || '') + '\')">🗑️ حذف</button>' +
             '</div></div>';
         }).join('')
       : '<div class="card" style="text-align:center;color:#6b7280;font-size:13px;">جدول المشرفين فارغ حالياً. اضغط «إضافة مشرف جديد» لإنشاء أول مشرف وتحديد صلاحياته.</div>';
@@ -1506,12 +1581,13 @@
     splitPhoneToInputs(sup ? sup.phone : '', 'mSupCountryCode', 'mSupPhone');
     document.getElementById('mSupDept').value = sup ? sup.dept : 'quran';
 
-    var p = sup ? sup.perms : { manageStudents: true, deleteStudents: false, payments: true, manageTeachers: false, viewLogs: true, accounts: false };
+    var p = sup ? sup.perms : { manageStudents: true, deleteStudents: false, payments: true, manageTeachers: false, viewLogs: true, deleteSessions: false, accounts: false };
     document.getElementById('pManageSt').checked = !!p.manageStudents;
     document.getElementById('pDeleteSt').checked = !!p.deleteStudents;
     document.getElementById('pPayments').checked = !!p.payments;
     document.getElementById('pManageT').checked = !!p.manageTeachers;
     document.getElementById('pViewLogs').checked = !!p.viewLogs;
+    document.getElementById('pDeleteSess').checked = !!p.deleteSessions;
     document.getElementById('pAccounts').checked = !!p.accounts;
     document.getElementById('pActive').checked = sup ? sup.active : true;
     document.getElementById('supervisorModal').classList.add('open');
@@ -1531,6 +1607,7 @@
         payments: document.getElementById('pPayments').checked,
         manageTeachers: document.getElementById('pManageT').checked,
         viewLogs: document.getElementById('pViewLogs').checked,
+        deleteSessions: document.getElementById('pDeleteSess').checked,
         accounts: document.getElementById('pAccounts').checked
       }
     };
@@ -1542,9 +1619,9 @@
     });
   }
 
-  function deleteSupervisor(row, name) {
+  function deleteSupervisor(row, name, supId) {
     if (!confirm('حذف المشرف "' + name + '" نهائياً؟')) return;
-    callApi('deleteSupervisor', STATE.pin, { row: row }, function(res) {
+    callApi('deleteSupervisor', STATE.pin, { row: row, supId: supId }, function(res) {
       STATE.adminData = res;
       renderAdminView();
       toast('🗑️ تم حذف المشرف');
