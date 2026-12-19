@@ -515,11 +515,11 @@
       <div><label>المعلم</label><select id="mStTeacher"></select></div>
     </div>
     <div class="grid-2">
-      <div><label>نظام الباقة</label>
-        <select id="mStSub"><option>4 حصص</option><option selected>8 حصص</option><option>12 حصة</option><option>24 حصة</option></select>
+      <div><label>عدد الحصص (نظام الباقة)</label>
+        <input id="mStSub" type="number" min="1" value="8" placeholder="مثلاً: 8">
       </div>
-      <div><label>مدة الحصة</label>
-        <select id="mStDur"><option>20 دقيقة</option><option>30 دقيقة</option><option>40 دقيقة</option><option>45 دقيقة</option><option>60 دقيقة</option></select>
+      <div><label>مدة الحصة (بالدقيقة)</label>
+        <input id="mStDur" type="number" min="1" value="30" placeholder="مثلاً: 30">
       </div>
     </div>
     <div class="grid-2">
@@ -1413,6 +1413,8 @@ var WORLD_COUNTRIES = [
     document.getElementById('mStDept').disabled = (STATE.adminData.dept !== 'all');
     filterStudentModalTeachers(st ? st.teacher : '');
 
+    document.getElementById('mStSub').value = st ? parseInt(st.sub, 10) || 8 : 8;
+    document.getElementById('mStDur').value = st ? parseInt(st.duration, 10) || 30 : 30;
     document.getElementById('mStPrice').value = st ? st.price : '';
     document.getElementById('mStCarry').value = st ? st.carry : '0';
     document.getElementById('mStTimes').value = st ? st.times : '';
