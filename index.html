@@ -618,10 +618,10 @@
         <div class="card"><div class="card-title">👨‍🏫 ساعات ورواتب معلمي القسم</div><div id="payrollList"></div></div>
       </div>
 
-      <!-- قسم قوالب الشهادات الجديد -->
+<!-- قسم قوالب الشهادات المعتمد -->
       <div id="aTabCertificates" class="hidden">
         <div class="page-head">
-          <div><h2>صانع الشهادات - أكاديمية حفاظ الوحي</h2><p>إصدار شهادات الطلاب مباشرة من قاعدة البيانات أو تعديلها يدوياً</p></div>
+          <div><h2>صانع الشهادات - أكاديمية حفاظ الوحي</h2><p>إصدار شهادات الطلاب مباشرة من قاعدة البيانات</p></div>
           <button class="btn btn-primary btn-sm" type="button" onclick="resetCertificateForm()">+ إصدار شهادة جديدة</button>
         </div>
 
@@ -631,17 +631,17 @@
             <label>اختيار طالب من القاعدة</label>
             <select id="certStudentSel" onchange="onCertStudentPick()"></select>
 
-            <label>الجنس (تبديل تلقائي للضمائر)</label>
+            <label>الجنس (تعديل تلقائي للضمائر)</label>
             <div class="gender-seg">
               <button id="certGenderM" class="gender-btn" type="button" onclick="setCertGender('male')">ذكر (لابنه / الحافظ)</button>
               <button id="certGenderF" class="gender-btn active" type="button" onclick="setCertGender('female')">أنثى (لابنتها / الحافظة)</button>
             </div>
 
             <label>اسم الطالب في الشهادة</label>
-            <input id="certNameInp" type="text" oninput="updateCertPreview()" placeholder="تمارا ناجح عبد اللطيف">
+            <input id="certNameInp" type="text" oninput="updateCertPreview()" placeholder="محمد علي محمد عمر">
 
             <label>نوع الإنجاز / الحفظ</label>
-            <input id="certAchievementInp" type="text" oninput="updateCertPreview()" value="حفظ من الجزء 27 حتى الجزء 30 والاختبار عليهم">
+            <input id="certAchievementInp" type="text" oninput="updateCertPreview()" value="حفظ جزءى عم وتبارك والاختبار عليهما">
 
             <label>التقدير</label>
             <select id="certGradeInp" onchange="updateCertPreview()">
@@ -650,17 +650,16 @@
               <option value="بتقدير جيد">بتقدير جيد</option>
             </select>
 
-            <label>المعلم / المعلمة</label>
+            <label>لقب المربّي</label>
+            <select id="certTeacherTitle" onchange="updateCertPreview()">
+              <option value="المعلمة">المعلمة</option>
+              <option value="المعلم">المعلم</option>
+            </select>
+
+            <label>اسم المعلم / المعلمة</label>
             <input id="certTeacherInp" type="text" oninput="updateCertPreview()" value="مروة سعيد">
 
-            <label>التوقيع / الإدارة</label>
-            <input id="certSignerInp" type="text" oninput="updateCertPreview()" value="إدارة الأكاديمية">
-
-            <label>خلفية جاهزة من Canva (اختياري - بدون حذف القالب)</label>
-            <input id="certBgFile" type="file" accept="image/png,image/jpeg,image/webp" onchange="onCertBgUpload(this)">
-            <button id="clearCertBgBtn" class="btn btn-sm btn-outline hidden" type="button" style="margin-bottom:10px;" onclick="clearCertBg()">إزالة الخلفية المرفوعة</button>
-
-            <div class="grid-2" style="margin-bottom:8px;">
+            <div class="grid-2" style="margin-top:14px; margin-bottom:8px;">
               <button class="btn btn-outline" type="button" onclick="updateCertPreview()">معاينة الشهادة</button>
               <button class="btn btn-primary" type="button" onclick="window.print()">تحميل PDF</button>
             </div>
@@ -670,45 +669,39 @@
           <div class="cert-stage-wrap">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12.5px;color:var(--muted);">
               <span><b>معاينة الشهادة (A4 - عرضي)</b></span>
-              <span id="certModeBadge" class="badge bg-ok">قالب الأكاديمية المعتمد</span>
+              <span class="badge bg-ok">قالب الأكاديمية المعتمد</span>
             </div>
             <div id="certSheet" class="cert-sheet">
-              <img id="certCustomBgImg" class="cert-custom-bg hidden" alt="خلفية الشهادة">
-              <div id="certDefaultSidebar" class="cert-sidebar">
-                <div class="cert-sidebar-brand">
-                  <strong>أكاديمية حفاظ الوحي</strong>
-                  <small>Hoffaz al-wahi academy</small>
-                </div>
-                <img class="cert-mushaf" src="./icon-512.png" alt="مصحف">
-              </div>
-              <div id="certDefaultBody" class="cert-body">
-                <div class="cert-watermark">أكاديمية حفاظ الوحي</div>
+              <img id="certCustomBgImg" class="cert-custom-bg" src="./cert-bg.png" alt="خلفية الشهادة">
+              <div id="certDefaultBody" class="cert-body" style="padding: 24px 30px 24px 36px; width: 78%; margin-right: auto;">
+                <div style="height: 48px;"></div>
                 <div>
-                  <p class="cert-basmala">بسم الله الرحمن الرحيم</p>
-                  <p id="certIntroText" class="cert-intro">تتشرف أكاديمية حفاظ الوحي بتقديم هذه الشهادة لابنتها<br>الحافظة:</p>
-                  <div id="certStudentNameOut" class="cert-student-name">تمارا ناجح عبد اللطيف</div>
-                  <p id="certReasonOut" class="cert-reason">لإتمامها حفظ من الجزء 27 حتى الجزء 30 والاختبار عليهم بتقدير ممتاز</p>
-                  <p id="certPrayerOut" class="cert-prayer">سائلين الله لها دوام التوفيق وأن يرزقها حفظ كتابه علمًا وعملاً</p>
+                  <p id="certIntroText" class="cert-intro" style="font-size: 19px; font-weight: bold; color: #0F172A; line-height: 1.6; margin: 4px 0;">
+                    يسعدنا تقديم تتشرف أكاديمية حفاظ الوحي بتقديم هذه الشهادة لابنتها الحافظة:
+                  </p>
+                  <div id="certStudentNameOut" class="cert-student-name" style="font-size: 28px; font-weight: bold; color: #0F2942; border-bottom: 2px solid #C8A97E; display: inline-block; padding: 2px 24px 6px; margin: 6px auto;">
+                    محمد علي محمد عمر
+                  </div>
+                  <p id="certReasonOut" class="cert-reason" style="font-size: 16.5px; color: #1E293B; margin: 8px 0 6px; font-weight: 500;">
+                    لإتمامها حفظ جزءى عم وتبارك والاختبار عليهما بتقدير ممتاز
+                  </p>
+                  <p id="certPrayerOut" class="cert-prayer" style="font-size: 15px; color: #334155; margin: 4px 0; font-weight: bold;">
+                    سائلين الله لها دوام التوفيق وأن يرزقها حفظ كتابه علمًا وعملاً
+                  </p>
                 </div>
-                <div class="cert-footer">
-                  <div class="cert-sig-box">
-                    <div id="certTeacherRoleOut">المعلمة</div>
-                    <div id="certTeacherNameOut" class="cert-sig-line">مروة سعيد</div>
+                <div class="cert-footer" style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 14px; padding-left: 20px;">
+                  <div class="cert-sig-box" style="text-align: center; min-width: 150px;">
+                    <div id="certTeacherTitleOut" style="font-weight: bold; color: #0F172A; font-size: 15px;">المعلمة</div>
+                    <div id="certTeacherNameOut" class="cert-sig-line" style="font-family: 'Amiri', Tahoma, sans-serif; font-size: 18px; color: #0F2942; font-weight: bold; margin-top: 3px;">مروة سعيد</div>
                   </div>
-                  <div class="cert-sig-box">
-                    <div id="certSignerOut">إدارة الأكاديمية</div>
-                    <div class="cert-sig-line">✍️</div>
-                  </div>
+                  <div style="min-width: 150px;"></div>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</div>
-
+      
 <!-- المودالات القديمة كاملة بدون حذف -->
 <div id="studentModal" class="modal-bg">
   <div class="modal-sheet">
@@ -1768,7 +1761,7 @@
     });
   }
 
-  /* دوال صانع الشهادات */
+/* دوال صانع الشهادات */
   function populateCertificateStudents() {
     var sel = document.getElementById('certStudentSel');
     if (!sel || !STATE.adminData) return;
@@ -1784,7 +1777,11 @@
     var st = (STATE.adminData.students || []).find(function(s) { return s.id === id; });
     if (!st) return;
     document.getElementById('certNameInp').value = st.name || '';
-    if (st.teacher) document.getElementById('certTeacherInp').value = st.teacher;
+    if (st.teacher) {
+      document.getElementById('certTeacherInp').value = st.teacher;
+      var isMaleTeacher = /أحمد|محمد|محمود|علي|عبد|حسن|إبراهيم|خالد|حسين|طارق|عمرو/.test(st.teacher);
+      document.getElementById('certTeacherTitle').value = isMaleTeacher ? 'المعلم' : 'المعلمة';
+    }
     updateCertPreview();
   }
 
@@ -1798,58 +1795,35 @@
   function resetCertificateForm() {
     document.getElementById('certStudentSel').value = '';
     document.getElementById('certNameInp').value = '';
-    document.getElementById('certAchievementInp').value = 'حفظ من الجزء 27 حتى الجزء 30 والاختبار عليهم';
+    document.getElementById('certAchievementInp').value = 'حفظ جزءى عم وتبارك والاختبار عليهما';
     document.getElementById('certGradeInp').value = 'بتقدير ممتاز';
-    document.getElementById('certSignerInp').value = 'إدارة الأكاديمية';
+    document.getElementById('certTeacherTitle').value = 'المعلمة';
+    document.getElementById('certTeacherInp').value = 'مروة سعيد';
     setCertGender('female');
     updateCertPreview();
   }
 
-  function onCertBgUpload(input) {
-    var file = input.files && input.files[0];
-    if (!file) return;
-    var reader = new FileReader();
-    reader.onload = function(e) {
-      STATE.certCustomBg = e.target.result;
-      var img = document.getElementById('certCustomBgImg');
-      img.src = STATE.certCustomBg; img.classList.remove('hidden');
-      document.getElementById('certDefaultSidebar').classList.add('hidden');
-      document.getElementById('certDefaultBody').classList.add('hidden');
-      document.getElementById('clearCertBgBtn').classList.remove('hidden');
-      document.getElementById('certModeBadge').textContent = 'خلفية مخصصة من Canva';
-    };
-    reader.readAsDataURL(file);
-  }
-
-  function clearCertBg() {
-    STATE.certCustomBg = '';
-    document.getElementById('certBgFile').value = '';
-    document.getElementById('certCustomBgImg').classList.add('hidden');
-    document.getElementById('certDefaultSidebar').classList.remove('hidden');
-    document.getElementById('certDefaultBody').classList.remove('hidden');
-    document.getElementById('clearCertBgBtn').classList.add('hidden');
-    document.getElementById('certModeBadge').textContent = 'قالب الأكاديمية المعتمد';
-  }
-
   function updateCertPreview() {
     var isMale = STATE.certGender === 'male';
-    var name = document.getElementById('certNameInp').value.trim() || 'تمارا ناجح عبد اللطيف';
-    var ach = document.getElementById('certAchievementInp').value.trim() || 'حفظ من الجزء 27 حتى الجزء 30 والاختبار عليهم';
+    var name = document.getElementById('certNameInp').value.trim() || 'محمد علي محمد عمر';
+    var ach = document.getElementById('certAchievementInp').value.trim() || 'حفظ جزءى عم وتبارك والاختبار عليهما';
     var grade = document.getElementById('certGradeInp').value;
+    var tTitle = document.getElementById('certTeacherTitle').value;
     var teacher = document.getElementById('certTeacherInp').value.trim() || 'مروة سعيد';
-    var signer = document.getElementById('certSignerInp').value.trim() || 'إدارة الأكاديمية';
 
     document.getElementById('certIntroText').innerHTML = isMale
-      ? 'تتشرف أكاديمية حفاظ الوحي بتقديم هذه الشهادة لابنها<br>الحافظ:'
-      : 'تتشرف أكاديمية حفاظ الوحي بتقديم هذه الشهادة لابنتها<br>الحافظة:';
+      ? 'يسعدنا تقديم تتشرف أكاديمية حفاظ الوحي بتقديم هذه الشهادة لابنها الحافظ:'
+      : 'يسعدنا تقديم تتشرف أكاديمية حفاظ الوحي بتقديم هذه الشهادة لابنتها الحافظة:';
+
     document.getElementById('certStudentNameOut').textContent = name;
     document.getElementById('certReasonOut').textContent = (isMale ? 'لإتمامه ' : 'لإتمامها ') + ach + ' ' + grade;
+
     document.getElementById('certPrayerOut').textContent = isMale
       ? 'سائلين الله له دوام التوفيق وأن يرزقه حفظ كتابه علمًا وعملاً'
       : 'سائلين الله لها دوام التوفيق وأن يرزقها حفظ كتابه علمًا وعملاً';
-    document.getElementById('certTeacherRoleOut').textContent = isMale ? 'المعلم' : 'المعلمة';
+
+    document.getElementById('certTeacherTitleOut').textContent = tTitle;
     document.getElementById('certTeacherNameOut').textContent = teacher;
-    document.getElementById('certSignerOut').textContent = signer;
   }
 </script>
 </body>
