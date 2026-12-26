@@ -232,15 +232,6 @@
     background: #E2E8F0; border-radius: 14px; padding: 14px;
     border: 1px solid var(--border); overflow-x: auto;
   }
-  .cert-sheet {
-    width: 100%; aspect-ratio: 297 / 210; min-width: 660px;
-    background: var(--cert-cream); position: relative; overflow: hidden;
-    display: flex; box-shadow: 0 10px 28px rgba(15,23,42,0.18);
-    border-radius: 4px; color: #1E293B;
-  }
-  .cert-custom-bg {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;
-  }
   .cert-sidebar {
     width: 22%; height: 100%; background: var(--sidebar-bg); color: #fff;
     position: relative; z-index: 2; display: flex; flex-direction: column;
@@ -256,10 +247,6 @@
   .cert-mushaf {
     width: 86%; max-height: 155px; object-fit: contain;
     border-radius: 8px; background: rgba(255,255,255,0.08); padding: 4px;
-  }
-  .cert-body {
-    flex: 1; position: relative; z-index: 2; padding: 28px 36px;
-    display: flex; flex-direction: column; justify-content: space-between; text-align: center;
   }
   .cert-watermark {
     position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
@@ -330,6 +317,123 @@
       box-shadow: none !important; border-radius: 0 !important; page-break-after: always;
     }
   }
+  @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@500;700;800&display=swap');
+
+.cert-sheet {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 297 / 210;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #F5EFE2;
+  box-shadow: 0 10px 28px rgba(15, 41, 66, 0.14);
+  direction: rtl;
+  font-family: 'Cairo', Tahoma, sans-serif;
+}
+
+.cert-custom-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cert-body {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 21% 6% 14% 25%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.cert-intro {
+  margin: 0;
+  font-size: clamp(12px, 1.65vw, 21px);
+  font-weight: 700;
+  color: #0F2942;
+  line-height: 1.5;
+}
+
+.cert-student-name {
+  display: inline-block;
+  margin: 1.2% auto;
+  padding: 0.4% 4% 0.9%;
+  font-family: 'Amiri', 'Cairo', serif;
+  font-size: clamp(18px, 2.7vw, 36px);
+  font-weight: 700;
+  color: #0F2942;
+  border-bottom: 2px solid #C8A97E;
+  line-height: 1.25;
+}
+
+.cert-reason {
+  margin: 0.8% 0 0.4%;
+  font-size: clamp(11px, 1.45vw, 18px);
+  font-weight: 600;
+  color: #1E293B;
+  line-height: 1.5;
+}
+
+.cert-prayer {
+  margin: 0.4% 0 0;
+  font-size: clamp(10.5px, 1.35vw, 16.5px);
+  font-weight: 700;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.cert-footer {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-end;
+  padding-right: 4%;
+  padding-bottom: 1%;
+}
+
+.cert-sig-box {
+  min-width: 24%;
+  text-align: center;
+}
+
+#certTeacherTitleOut {
+  font-size: clamp(10.5px, 1.3vw, 16px);
+  font-weight: 700;
+  color: #0F2942;
+}
+
+.cert-sig-line {
+  margin-top: 2px;
+  font-family: 'Amiri', 'Cairo', serif;
+  font-size: clamp(13px, 1.75vw, 22px);
+  font-weight: 700;
+  color: #0F2942;
+}
+
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  body * { visibility: hidden; }
+  #certSheet, #certSheet * { visibility: visible; }
+  #certSheet {
+    position: fixed;
+    inset: 0;
+    width: 297mm;
+    height: 210mm;
+    aspect-ratio: auto;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .cert-body {
+    padding: 46mm 18mm 28mm 74mm;
+  }
+}
 </style>
 </head>
 <body>
@@ -671,30 +775,31 @@
               <span><b>معاينة الشهادة (A4 - عرضي)</b></span>
               <span class="badge bg-ok">قالب الأكاديمية المعتمد</span>
             </div>
-            <div id="certSheet" class="cert-sheet">
-              <img id="certCustomBgImg" class="cert-custom-bg" src="./cert-bg.png" alt="خلفية الشهادة">
-              <div id="certDefaultBody" class="cert-body" style="padding: 24px 30px 24px 36px; width: 78%; margin-right: auto;">
-                <div style="height: 48px;"></div>
-                <div>
-                  <p id="certIntroText" class="cert-intro" style="font-size: 19px; font-weight: bold; color: #0F172A; line-height: 1.6; margin: 4px 0;">
-                    يسعدنا تقديم تتشرف أكاديمية حفاظ الوحي بتقديم هذه الشهادة لابنتها الحافظة:
-                  </p>
-                  <div id="certStudentNameOut" class="cert-student-name" style="font-size: 28px; font-weight: bold; color: #0F2942; border-bottom: 2px solid #C8A97E; display: inline-block; padding: 2px 24px 6px; margin: 6px auto;">
-                    محمد علي محمد عمر
-                  </div>
-                  <p id="certReasonOut" class="cert-reason" style="font-size: 16.5px; color: #1E293B; margin: 8px 0 6px; font-weight: 500;">
-                    لإتمامها حفظ جزءى عم وتبارك والاختبار عليهما بتقدير ممتاز
-                  </p>
-                  <p id="certPrayerOut" class="cert-prayer" style="font-size: 15px; color: #334155; margin: 4px 0; font-weight: bold;">
-                    سائلين الله لها دوام التوفيق وأن يرزقها حفظ كتابه علمًا وعملاً
-                  </p>
-                </div>
-                <div class="cert-footer" style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 14px; padding-left: 20px;">
-                  <div class="cert-sig-box" style="text-align: center; min-width: 150px;">
-                    <div id="certTeacherTitleOut" style="font-weight: bold; color: #0F172A; font-size: 15px;">المعلمة</div>
-                    <div id="certTeacherNameOut" class="cert-sig-line" style="font-family: 'Amiri', Tahoma, sans-serif; font-size: 18px; color: #0F2942; font-weight: bold; margin-top: 3px;">مروة سعيد</div>
-                  </div>
-                  <div style="min-width: 150px;"></div>
+            <div id="certSheet" class="cert-sheet" translate="no">
+  <img id="certCustomBgImg" class="cert-custom-bg" src="./cert-bg.png" alt="خلفية الشهادة">
+  <div id="certDefaultBody" class="cert-body">
+    <div>
+      <p id="certIntroText" class="cert-intro">
+        تتشرف أكاديمية حفاظ الوحي بتقديم هذه الشهادة لابنتها الحافظة:
+      </p>
+      <div id="certStudentNameOut" class="cert-student-name">
+        محمد علي محمد عمر
+      </div>
+      <p id="certReasonOut" class="cert-reason">
+        لإتمامها حفظ جزءى عم وتبارك والاختبار عليهما بتقدير ممتاز
+      </p>
+      <p id="certPrayerOut" class="cert-prayer">
+        سائلين الله لها دوام التوفيق وأن يرزقها حفظ كتابه علمًا وعملاً
+      </p>
+    </div>
+    <div class="cert-footer">
+      <div class="cert-sig-box">
+        <div id="certTeacherTitleOut">المعلمة</div>
+        <div id="certTeacherNameOut" class="cert-sig-line">مروة سعيد</div>
+      </div>
+    </div>
+  </div>
+</div>
                 </div>
               </div>
             </div>
@@ -1811,9 +1916,9 @@
     var tTitle = document.getElementById('certTeacherTitle').value;
     var teacher = document.getElementById('certTeacherInp').value.trim() || 'مروة سعيد';
 
-    document.getElementById('certIntroText').innerHTML = isMale
-      ? 'يسعدنا تقديم تتشرف أكاديمية حفاظ الوحي بتقديم هذه الشهادة لابنها الحافظ:'
-      : 'يسعدنا تقديم تتشرف أكاديمية حفاظ الوحي بتقديم هذه الشهادة لابنتها الحافظة:';
+      document.getElementById('certIntroText').textContent = isMale
+      ? 'تتشرف أكاديمية حفاظ الوحي بتقديم هذه الشهادة لابنها الحافظ:'
+      : 'تتشرف أكاديمية حفاظ الوحي بتقديم هذه الشهادة لابنتها الحافظة:';
 
     document.getElementById('certStudentNameOut').textContent = name;
     document.getElementById('certReasonOut').textContent = (isMale ? 'لإتمامه ' : 'لإتمامها ') + ach + ' ' + grade;
