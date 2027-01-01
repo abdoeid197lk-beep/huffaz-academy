@@ -722,7 +722,7 @@
         <div class="card"><div class="card-title">👨‍🏫 ساعات ورواتب معلمي القسم</div><div id="payrollList"></div></div>
       </div>
 
-<!-- قسم قوالب الشهادات المعتمد -->
+      <!-- قسم قوالب الشهادات المعتمد -->
       <div id="aTabCertificates" class="hidden">
         <div class="page-head">
           <div><h2>صانع الشهادات - أكاديمية حفاظ الوحي</h2><p>إصدار شهادات الطلاب مباشرة من قاعدة البيانات</p></div>
@@ -776,37 +776,37 @@
               <span class="badge bg-ok">قالب الأكاديمية المعتمد</span>
             </div>
             <div id="certSheet" class="cert-sheet" translate="no">
-  <img id="certCustomBgImg" class="cert-custom-bg" src="./cert-bg.png" alt="خلفية الشهادة">
-  <div id="certDefaultBody" class="cert-body">
-    <div>
-      <p id="certIntroText" class="cert-intro">
-        تتشرف أكاديمية حفاظ الوحي بتقديم هذه الشهادة لابنتها الحافظة:
-      </p>
-      <div id="certStudentNameOut" class="cert-student-name">
-        محمد علي محمد عمر
-      </div>
-      <p id="certReasonOut" class="cert-reason">
-        لإتمامها حفظ جزءى عم وتبارك والاختبار عليهما بتقدير ممتاز
-      </p>
-      <p id="certPrayerOut" class="cert-prayer">
-        سائلين الله لها دوام التوفيق وأن يرزقها حفظ كتابه علمًا وعملاً
-      </p>
-    </div>
-    <div class="cert-footer">
-      <div class="cert-sig-box">
-        <div id="certTeacherTitleOut">المعلمة</div>
-        <div id="certTeacherNameOut" class="cert-sig-line">مروة سعيد</div>
-      </div>
-    </div>
-  </div>
-</div>
+              <img id="certCustomBgImg" class="cert-custom-bg" src="./cert-bg.png" alt="خلفية الشهادة">
+              <div id="certDefaultBody" class="cert-body">
+                <div>
+                  <p id="certIntroText" class="cert-intro">
+                    تتشرف أكاديمية حفاظ الوحي بتقديم هذه الشهادة لابنتها الحافظة:
+                  </p>
+                  <div id="certStudentNameOut" class="cert-student-name">
+                    محمد علي محمد عمر
+                  </div>
+                  <p id="certReasonOut" class="cert-reason">
+                    لإتمامها حفظ جزءى عم وتبارك والاختبار عليهما بتقدير ممتاز
+                  </p>
+                  <p id="certPrayerOut" class="cert-prayer">
+                    سائلين الله لها دوام التوفيق وأن يرزقها حفظ كتابه علمًا وعملاً
+                  </p>
+                </div>
+                <div class="cert-footer">
+                  <div class="cert-sig-box">
+                    <div id="certTeacherTitleOut">المعلمة</div>
+                    <div id="certTeacherNameOut" class="cert-sig-line">مروة سعيد</div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-      
+    </div>
+  </div>
+</div>
+
 <!-- المودالات القديمة كاملة بدون حذف -->
 <div id="studentModal" class="modal-bg">
   <div class="modal-sheet">
@@ -826,6 +826,10 @@
     <div class="grid-2">
       <div><label>قيمة الاشتراك (ج.م)</label><input id="mStPrice" type="number"></div>
       <div><label>المنجز السابق</label><input id="mStCarry" type="number" value="0"></div>
+    </div>
+    <div class="chk-row" style="margin-bottom:10px;background:#F8FAFC;padding:9px;border-radius:10px;border:1px solid var(--border);">
+      <input type="checkbox" id="mStPaid2026">
+      <label for="mStPaid2026" style="margin:0;cursor:pointer;">الباقة الحالية مدفوعة من 2026</label>
     </div>
     <div class="section-box" style="background:#F8FAFC;">
       <div class="section-head"><span>📅 مواعيد الحصص الأسبوعية</span><button type="button" class="btn btn-sm btn-outline" onclick="addStudentSlotRow()">+ إضافة موعد</button></div>
@@ -1639,6 +1643,7 @@
     filterStudentModalTeachers(st ? st.teacher_id : '');
     document.getElementById('mStSub').value = st ? (st.pkgSize || 8) : 8; document.getElementById('mStDur').value = st ? (st.durMin || 30) : 30;
     document.getElementById('mStPrice').value = st ? st.price : ''; document.getElementById('mStCarry').value = st ? st.done : '0';
+    document.getElementById('mStPaid2026').checked = st ? !!st.paid2026 : false;
     document.getElementById('mStSlotsList').innerHTML = '';
     if (st && Array.isArray(st.slots) && st.slots.length) st.slots.forEach(function(sl) { addStudentSlotRow(sl); });
     document.getElementById('studentModal').classList.add('open');
@@ -1650,7 +1655,9 @@
       phone: combinePhone('mStCountryCode', 'mStPhone'), dept: document.getElementById('mStDept').value,
       teacher_id: document.getElementById('mStTeacher').value, sub: document.getElementById('mStSub').value,
       duration: document.getElementById('mStDur').value, price: document.getElementById('mStPrice').value,
-      carry: document.getElementById('mStCarry').value, slots: collectStudentSlots()
+      carry: document.getElementById('mStCarry').value,
+      paid2026: document.getElementById('mStPaid2026').checked,
+      slots: collectStudentSlots()
     }, function(res) { STATE.adminData = res; closeModal('studentModal'); renderAdminView(); toast('✅ تم الحفظ وتحديث الجدول بنجاح'); });
   }
 
@@ -1866,7 +1873,7 @@
     });
   }
 
-/* دوال صانع الشهادات */
+  /* دوال صانع الشهادات */
   function populateCertificateStudents() {
     var sel = document.getElementById('certStudentSel');
     if (!sel || !STATE.adminData) return;
@@ -1916,7 +1923,7 @@
     var tTitle = document.getElementById('certTeacherTitle').value;
     var teacher = document.getElementById('certTeacherInp').value.trim() || 'مروة سعيد';
 
-      document.getElementById('certIntroText').textContent = isMale
+    document.getElementById('certIntroText').textContent = isMale
       ? 'تتشرف أكاديمية حفاظ الوحي بتقديم هذه الشهادة لابنها الحافظ:'
       : 'تتشرف أكاديمية حفاظ الوحي بتقديم هذه الشهادة لابنتها الحافظة:';
 
